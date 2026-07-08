@@ -4,7 +4,7 @@ license="MIT License"
 
 [[mods]]
 modId="whos_there"
-version="1.4"
+version="1.4.1"
 displayName="Who's There?: Ghost Players"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/whos-there-ghost-players"
 logoFile="logo.png"

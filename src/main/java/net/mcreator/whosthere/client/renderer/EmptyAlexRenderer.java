@@ -18,6 +18,6 @@ public class EmptyAlexRenderer extends HumanoidMobRenderer<EmptyAlexEntity, Huma
 
 	@Override
 	public ResourceLocation getTextureLocation(EmptyAlexEntity entity) {
-		return new ResourceLocation("whos_there:textures/entities/empty_steve.png");
+		return new ResourceLocation("whos_there:textures/entities/empty_alex.png");
 	}
 }
