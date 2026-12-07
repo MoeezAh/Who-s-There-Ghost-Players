@@ -1,57 +1,67 @@
 package net.mcreator.whosthere;
 
-import com.mojang.logging.LogUtils;
+import java.util.AbstractMap;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 import org.slf4j.Logger;
 
-import net.minecraftforge.network.simple.SimpleChannel;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.fml.util.thread.SidedThreadGroups;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.common.MinecraftForge;
+import com.mojang.logging.LogUtils;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.FriendlyByteBuf;
-
-import net.mcreator.whosthere.init.WhosThereModTabs;
-import net.mcreator.whosthere.init.WhosThereModSounds;
-import net.mcreator.whosthere.init.WhosThereModMobEffects;
-import net.mcreator.whosthere.init.WhosThereModItems;
 import net.mcreator.whosthere.configuration.GhostPlayersConfigConfiguration;
 import net.mcreator.whosthere.init.WhosThereModEntities;
+import net.mcreator.whosthere.init.WhosThereModItems;
+import net.mcreator.whosthere.init.WhosThereModMobEffects;
+import net.mcreator.whosthere.init.WhosThereModSounds;
+import net.mcreator.whosthere.init.WhosThereModTabs;
 
-import java.util.function.Supplier;
-import java.util.function.Function;
-import java.util.function.BiConsumer;
-import java.util.concurrent.ConcurrentLinkedQueue;
-import java.util.List;
-import java.util.Collection;
-import java.util.ArrayList;
-import java.util.AbstractMap;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.util.thread.SidedThreadGroups;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.simple.SimpleChannel;
 
+// The value here should match an entry in the META-INF/mods.toml file
 @Mod(WhosThereMod.MOD_ID)
 public class WhosThereMod {
-    public static final Logger LOGGER = LogUtils.getLogger();
+    // Define mod id in a common place for everything to reference
     public static final String MOD_ID = "whos_there";
+    // Directly reference a slf4j logger
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public WhosThereMod(FMLJavaModLoadingContext context) {
         // Start of user code block mod constructor
         // End of user code block mod constructor
 
         IEventBus bus = context.getModEventBus();
+
+        // Register the commonSetup method for modloading
+        bus.addListener(this::commonSetup);
+
+        // Register the Deferred Register to the mod event bus so sounds get registered
         WhosThereModSounds.REGISTRY.register(bus);
-
+        // Register the Deferred Register to the mod event bus so items get registered
         WhosThereModItems.REGISTRY.register(bus);
+        // Register the Deferred Register to the mod event bus so entities get
+        // registered
         WhosThereModEntities.REGISTRY.register(bus);
-
+        // Register the Deferred Register to the mod event bus so tabs get registered
         WhosThereModTabs.REGISTRY.register(bus);
-
+        // Register the Deferred Register to the mod event bus so effects get registered
         WhosThereModMobEffects.REGISTRY.register(bus);
 
         // Register ourselves for server and other game events we are interested in
@@ -62,6 +72,11 @@ public class WhosThereMod {
 
         // Start of user code block mod init
         // End of user code block mod init
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        // Some common setup code
+        LOGGER.info("Server setup initialized.");
     }
 
     // Start of user code block mod methods
