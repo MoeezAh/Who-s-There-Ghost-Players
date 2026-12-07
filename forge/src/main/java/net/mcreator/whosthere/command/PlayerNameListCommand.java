@@ -1,8 +1,6 @@
 
 package net.mcreator.whosthere.command;
 
-import org.checkerframework.checker.units.qual.s;
-
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -18,22 +16,23 @@ import net.mcreator.whosthere.procedures.GetNameListProcedure;
 
 @Mod.EventBusSubscriber
 public class PlayerNameListCommand {
-	@SubscribeEvent
-	public static void registerCommand(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("playernamelist").requires(s -> s.hasPermission(4)).executes(arguments -> {
-			Level world = arguments.getSource().getUnsidedLevel();
-			double x = arguments.getSource().getPosition().x();
-			double y = arguments.getSource().getPosition().y();
-			double z = arguments.getSource().getPosition().z();
-			Entity entity = arguments.getSource().getEntity();
-			if (entity == null && world instanceof ServerLevel _servLevel)
-				entity = FakePlayerFactory.getMinecraft(_servLevel);
-			Direction direction = Direction.DOWN;
-			if (entity != null)
-				direction = entity.getDirection();
+    @SubscribeEvent
+    public static void registerCommand(RegisterCommandsEvent event) {
+        event.getDispatcher()
+                .register(Commands.literal("playernamelist").requires(s -> s.hasPermission(4)).executes(arguments -> {
+                    Level world = arguments.getSource().getUnsidedLevel();
+                    double x = arguments.getSource().getPosition().x();
+                    double y = arguments.getSource().getPosition().y();
+                    double z = arguments.getSource().getPosition().z();
+                    Entity entity = arguments.getSource().getEntity();
+                    if (entity == null && world instanceof ServerLevel _servLevel)
+                        entity = FakePlayerFactory.getMinecraft(_servLevel);
+                    Direction direction = Direction.DOWN;
+                    if (entity != null)
+                        direction = entity.getDirection();
 
-			GetNameListProcedure.execute(world, entity);
-			return 0;
-		}));
-	}
+                    GetNameListProcedure.execute(world, entity);
+                    return 0;
+                }));
+    }
 }

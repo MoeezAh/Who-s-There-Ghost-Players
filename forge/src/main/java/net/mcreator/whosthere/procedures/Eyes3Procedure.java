@@ -5,13 +5,15 @@ import net.minecraft.world.entity.Entity;
 import net.mcreator.whosthere.network.WhosThereModVariables;
 
 public class Eyes3Procedure {
-	public static boolean execute(Entity entity) {
-		if (entity == null)
-			return false;
-		if ((entity.getCapability(WhosThereModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new WhosThereModVariables.PlayerVariables())).eyes <= 116
-				&& (entity.getCapability(WhosThereModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new WhosThereModVariables.PlayerVariables())).eyes > 87) {
-			return true;
-		}
-		return false;
-	}
+    public static boolean execute(Entity entity) {
+        if (entity == null)
+            return false;
+        if ((entity.getCapability(WhosThereModVariables.PLAYER_VARIABLES_CAPABILITY, null)
+                .orElse(new WhosThereModVariables.PlayerVariables())).eyes <= 116
+                && (entity.getCapability(WhosThereModVariables.PLAYER_VARIABLES_CAPABILITY, null)
+                        .orElse(new WhosThereModVariables.PlayerVariables())).eyes > 87) {
+            return true;
+        }
+        return false;
+    }
 }

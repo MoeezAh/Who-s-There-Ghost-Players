@@ -19,9 +19,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class WhiteEyeRenderer extends HumanoidMobRenderer<WhiteEyeEntity, HumanoidModel<WhiteEyeEntity>> {
     public WhiteEyeRenderer(EntityRendererProvider.Context context) {
-        super(context, new HumanoidModel(context.bakeLayer(ModelLayers.PLAYER)), 0f);
-        this.addLayer(new HumanoidArmorLayer(this, new HumanoidModel(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
-                new HumanoidModel(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), context.getModelManager()));
+        super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0f);
+        this.addLayer(new HumanoidArmorLayer<>(this,
+                new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
+                new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), context.getModelManager()));
         this.addLayer(new RenderLayer<WhiteEyeEntity, HumanoidModel<WhiteEyeEntity>>(this) {
             final ResourceLocation LAYER_TEXTURE = ResourceLocation
                     .parse("whos_there:textures/entities/eye_stalker.png");

@@ -43,7 +43,7 @@ public class WhosThereMod {
     public WhosThereMod(FMLJavaModLoadingContext context) {
         // Start of user code block mod constructor
         // End of user code block mod constructor
-        MinecraftForge.EVENT_BUS.register(this);
+
         IEventBus bus = context.getModEventBus();
         WhosThereModSounds.REGISTRY.register(bus);
 
@@ -53,6 +53,9 @@ public class WhosThereMod {
         WhosThereModTabs.REGISTRY.register(bus);
 
         WhosThereModMobEffects.REGISTRY.register(bus);
+
+        // Register ourselves for server and other game events we are interested in
+        MinecraftForge.EVENT_BUS.register(this);
 
         context.registerConfig(ModConfig.Type.COMMON, GhostPlayersConfigConfiguration.SPEC,
                 "Ghost Players Config.toml");

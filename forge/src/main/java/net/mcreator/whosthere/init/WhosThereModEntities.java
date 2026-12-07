@@ -11,7 +11,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
@@ -51,12 +51,12 @@ public class WhosThereModEntities {
 
     @SubscribeEvent
     public static void init(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            GhostPlayerEntity.init();
-            WhiteEyeEntity.init();
-            EmptySteveEntity.init();
-            EmptyAlexEntity.init();
-        });
+        // event.enqueueWork(() -> {
+        // GhostPlayerEntity.init();
+        // WhiteEyeEntity.init();
+        // EmptySteveEntity.init();
+        // EmptyAlexEntity.init();
+        // });
     }
 
     @SubscribeEvent
@@ -65,5 +65,13 @@ public class WhosThereModEntities {
         event.put(WHITE_EYE.get(), WhiteEyeEntity.createAttributes().build());
         event.put(EMPTY_STEVE.get(), EmptySteveEntity.createAttributes().build());
         event.put(EMPTY_ALEX.get(), EmptyAlexEntity.createAttributes().build());
+    }
+
+    @SubscribeEvent
+    public static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
+        GhostPlayerEntity.init(event);
+        WhiteEyeEntity.init(event);
+        EmptySteveEntity.init(event);
+        EmptyAlexEntity.init(event);
     }
 }

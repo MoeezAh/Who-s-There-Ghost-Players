@@ -3,6 +3,7 @@ package net.mcreator.whosthere.entity;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.network.NetworkHooks;
 
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -171,7 +172,7 @@ public class GhostPlayerEntity extends PathfinderMob {
         return false;
     }
 
-    public static void init() {
+    public static void init(SpawnPlacementRegisterEvent event) {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
