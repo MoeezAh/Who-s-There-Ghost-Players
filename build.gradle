@@ -71,6 +71,7 @@ subprojects {
     }
 
     tasks.withType(JavaCompile).configureEach {
+        // Use the UTF-8 charset for Java compilation
         options.encoding = 'UTF-8'
         it.options.getRelease().set(17)
     }

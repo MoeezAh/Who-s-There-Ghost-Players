@@ -14,6 +14,8 @@ import net.mcreator.whosthere.potion.JumpscareMobEffect;
 import net.mcreator.whosthere.WhosThereMod;
 
 public class WhosThereModMobEffects {
-	public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, WhosThereMod.MODID);
-	public static final RegistryObject<MobEffect> JUMPSCARE = REGISTRY.register("jumpscare", () -> new JumpscareMobEffect());
+    public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS,
+            WhosThereMod.MOD_ID);
+    public static final RegistryObject<MobEffect> JUMPSCARE = REGISTRY.register("jumpscare",
+            () -> new JumpscareMobEffect());
 }

@@ -24,27 +24,37 @@ import javax.annotation.Nullable;
 
 @Mod.EventBusSubscriber
 public class EntitiesAttemptSpawningNextToEmptyPlayerProcedure {
-	@SubscribeEvent
-	public static void onEntitySpawned(EntityJoinLevelEvent event) {
-		execute(event, event.getLevel(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity());
-	}
+    @SubscribeEvent
+    public static void onEntitySpawned(EntityJoinLevelEvent event) {
+        execute(event, event.getLevel(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+                event.getEntity());
+    }
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-		execute(null, world, x, y, z, entity);
-	}
+    public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+        execute(null, world, x, y, z, entity);
+    }
 
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
-		if (entity == null)
-			return;
-		if (entity instanceof LivingEntity && !(entity instanceof Player) && !(entity instanceof ServerPlayer) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("whos_there:ghosts")))
-				&& !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("whos_there:protected_from_spawn_deny"))) && GhostPlayersConfigConfiguration.EMPTYPLAYERDENYSPAWNS.get() == true) {
-			if (!world.getEntitiesOfClass(EmptyAlexEntity.class, AABB.ofSize(new Vec3(x, y, z), 60, 60, 60), e -> true).isEmpty() || !world.getEntitiesOfClass(EmptySteveEntity.class, AABB.ofSize(new Vec3(x, y, z), 60, 60, 60), e -> true).isEmpty()) {
-				if (event != null && event.isCancelable()) {
-					event.setCanceled(true);
-				} else if (event != null && event.hasResult()) {
-					event.setResult(Event.Result.DENY);
-				}
-			}
-		}
-	}
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z,
+            Entity entity) {
+        if (entity == null)
+            return;
+        if (entity instanceof LivingEntity && !(entity instanceof Player) && !(entity instanceof ServerPlayer)
+                && !entity.getType()
+                        .is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("whos_there:ghosts")))
+                && !entity.getType()
+                        .is(TagKey.create(Registries.ENTITY_TYPE,
+                                ResourceLocation.parse("whos_there:protected_from_spawn_deny")))
+                && GhostPlayersConfigConfiguration.EMPTYPLAYERDENYSPAWNS.get() == true) {
+            if (!world.getEntitiesOfClass(EmptyAlexEntity.class, AABB.ofSize(new Vec3(x, y, z), 60, 60, 60), e -> true)
+                    .isEmpty()
+                    || !world.getEntitiesOfClass(EmptySteveEntity.class, AABB.ofSize(new Vec3(x, y, z), 60, 60, 60),
+                            e -> true).isEmpty()) {
+                if (event != null && event.isCancelable()) {
+                    event.setCanceled(true);
+                } else if (event != null && event.hasResult()) {
+                    event.setResult(Event.Result.DENY);
+                }
+            }
+        }
+    }
 }

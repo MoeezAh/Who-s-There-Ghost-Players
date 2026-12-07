@@ -13,24 +13,28 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 
 public class GhostPlayerEntityIsHurtProcedure {
-	public static void execute(LevelAccessor world, Entity entity, Entity sourceentity) {
-		if (entity == null || sourceentity == null)
-			return;
-		if (entity.getPersistentData().getBoolean("aggressive") == false) {
-			if (sourceentity instanceof Player) {
-				if (!entity.level().isClientSide())
-					entity.discard();
-			}
-		} else {
-			if (world instanceof Level _level) {
-				if (!_level.isClientSide()) {
-					_level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt")), SoundSource.PLAYERS, 1,
-							(float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65));
-				} else {
-					_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt")), SoundSource.PLAYERS, 1,
-							(float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65), false);
-				}
-			}
-		}
-	}
+    public static void execute(LevelAccessor world, Entity entity, Entity sourceentity) {
+        if (entity == null || sourceentity == null)
+            return;
+        if (entity.getPersistentData().getBoolean("aggressive") == false) {
+            if (sourceentity instanceof Player) {
+                if (!entity.level().isClientSide())
+                    entity.discard();
+            }
+        } else {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()),
+                            ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("entity.generic.hurt")),
+                            SoundSource.PLAYERS, 1,
+                            (float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65));
+                } else {
+                    _level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()),
+                            ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("entity.generic.hurt")),
+                            SoundSource.PLAYERS, 1,
+                            (float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65), false);
+                }
+            }
+        }
+    }
 }
