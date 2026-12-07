@@ -1,0 +1,54 @@
+# EditorConfig — https://editorconfig.org
+# Single source of truth for formatting across all modules (fabric, forge, neoforge, quilt).
+# Replaces quilt/.editorconfig (delete that file; this one lives at the repository root).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# --- Source ---------------------------------------------------------------
+[*.java]
+indent_size = 4
+max_line_length = 120
+
+[*.{gradle,groovy}]
+indent_size = 4
+
+# --- Data / metadata ------------------------------------------------------
+# fabric.mod.json, quilt.mod.json, *.mixins.json, pack.mcmeta, lang files
+[*.{json,mcmeta}]
+indent_size = 2
+
+[*.toml]
+indent_size = 2
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.xml]
+indent_size = 2
+
+[*.properties]
+indent_size = 4
+# Gradle/Java properties files are read with a fixed charset; keep escapes (\uXXXX) ASCII.
+
+# --- Docs -----------------------------------------------------------------
+[*.md]
+indent_size = 2
+# Two trailing spaces are a Markdown hard line break.
+trim_trailing_whitespace = false
+
+# --- Scripts --------------------------------------------------------------
+[gradlew]
+end_of_line = lf
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+[*.sh]
+end_of_line = lf

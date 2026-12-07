@@ -1,57 +1,77 @@
-plugins {
-    id 'eclipse'
-    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+// ---------------------------------------------------------------------------
+// Build target overrides
+//
+// Default values (Minecraft 1.20.1 toolchain) live in gradle.properties files.
+// With -Pmc_target=1.20 the files below override them before any module is
+// configured:
+//   gradle/targets/<target>.properties        shared overrides (minecraft_version, ...)
+//   <module>/targets/<target>.properties      per-loader overrides (loader/API versions)
+// ---------------------------------------------------------------------------
+def mcTarget = providers.gradleProperty('mc_target').getOrElse('1.20.1')
+
+def loadProperties = { File file ->
+    def props = new Properties()
+    if (file.exists()) {
+        file.withInputStream { props.load(it) }
+    }
+    props
 }
 
-version = '1.0'
-group = 'com.yourname.modid'
-archivesBaseName = 'modid'
+def sharedOverrides = loadProperties(rootProject.file("gradle/targets/${mcTarget}.properties"))
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+subprojects {
+    def moduleOverrides = loadProperties(file("targets/${mcTarget}.properties"))
+    (sharedOverrides + moduleOverrides).each { key, value ->
+        project.ext.set(key as String, value)
+    }
 
-minecraft {
-    mappings channel: 'official', version: '1.20.1'
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
 
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+    //java.withSourcesJar()
+    //java.withJavadocJar()
 
-    copyIdeResources = true
-
-    runs {
-        client {
-            workingDirectory project.file('run')
-
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                examplemod {
-                    source sourceSets.main
-                }
-            }
+    jar {
+        from(rootProject.file("LICENSE")) {
+            into('')
+            // Following line renames file. ${it} will replaced with file name.
+            // rename { "${it}_${mod_name}" }
         }
 
-        server {
-            workingDirectory project.file('run')
+        manifest {
+            attributes([
+                'Specification-Title'     : mod_name,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : project.jar.archiveVersion,
+                'Implementation-Title'    : "${mod_name} (${loader_name ?: project.name.capitalize()})",
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Built-On-Java'           : "${System.getProperty('java.vm.version')} (${System.getProperty('java.vm.vendor')})",
+                'Built-On-Minecraft'      : minecraft_version
+            ])
+        }
+    }
 
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
+    repositories {
+        mavenCentral()
+    }
 
-            mods {
-                examplemod {
-                    source sourceSets.main
-                }
+    publishing {
+        publications {
+            register('mavenJava', MavenPublication) {
+                from components.java
+            }
+        }
+        repositories {
+            maven {
+                url = "file://${project.projectDir}/repo"
             }
         }
     }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        it.options.getRelease().set(17)
+    }
 }
-
-dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
-}
-
-apply from: 'mcreator.gradle'
-
