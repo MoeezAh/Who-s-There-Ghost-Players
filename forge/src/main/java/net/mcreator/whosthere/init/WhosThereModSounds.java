@@ -18,23 +18,23 @@ public class WhosThereModSounds {
             WhosThereMod.MOD_ID);
     public static final RegistryObject<SoundEvent> DOOR_KNOCK1 = REGISTRY.register("door_knock1",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "door_knock1")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:door_knock1")));
     public static final RegistryObject<SoundEvent> DOOR_KNOCK2 = REGISTRY.register("door_knock2",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "door_knock2")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:door_knock2")));
     public static final RegistryObject<SoundEvent> DOOR_KNOCK3 = REGISTRY.register("door_knock3",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "door_knock3")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:door_knock3")));
     public static final RegistryObject<SoundEvent> GHOST_BREATHE = REGISTRY.register("ghost_breathe",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "ghost_breathe")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:ghost_breathe")));
     public static final RegistryObject<SoundEvent> GHOST_HEY = REGISTRY.register("ghost_hey",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "ghost_hey")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:ghost_hey")));
     public static final RegistryObject<SoundEvent> GHOST_SCREAM = REGISTRY.register("ghost_scream",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "ghost_scream")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:ghost_scream")));
     public static final RegistryObject<SoundEvent> CAVE_AMBIENCE = REGISTRY.register("cave_ambience",
             () -> SoundEvent
-                    .createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath("whos_there", "cave_ambience")));
+                    .createVariableRangeEvent(ResourceLocation.tryParse("whos_there:cave_ambience")));
 }

@@ -24,12 +24,12 @@ public class EmptyPlayerHurtProcedure {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
                         _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("entity.generic.hurt")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("entity.generic.hurt")),
                                 SoundSource.PLAYERS, 1,
                                 (float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65));
                     } else {
                         _level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("entity.generic.hurt")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("entity.generic.hurt")),
                                 SoundSource.PLAYERS, 1,
                                 (float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65), false);
                     }

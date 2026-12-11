@@ -40,10 +40,10 @@ public class EntitiesAttemptSpawningNextToEmptyPlayerProcedure {
             return;
         if (entity instanceof LivingEntity && !(entity instanceof Player) && !(entity instanceof ServerPlayer)
                 && !entity.getType()
-                        .is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.parse("whos_there:ghosts")))
+                        .is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.tryParse("whos_there:ghosts")))
                 && !entity.getType()
                         .is(TagKey.create(Registries.ENTITY_TYPE,
-                                ResourceLocation.parse("whos_there:protected_from_spawn_deny")))
+                                ResourceLocation.tryParse("whos_there:protected_from_spawn_deny")))
                 && GhostPlayersConfigConfiguration.EMPTYPLAYERDENYSPAWNS.get() == true) {
             if (!world.getEntitiesOfClass(EmptyAlexEntity.class, AABB.ofSize(new Vec3(x, y, z), 60, 60, 60), e -> true)
                     .isEmpty()

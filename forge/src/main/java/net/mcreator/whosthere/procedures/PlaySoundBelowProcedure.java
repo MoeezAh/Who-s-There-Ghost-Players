@@ -53,7 +53,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -86,7 +86,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -123,7 +123,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -156,7 +156,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -193,7 +193,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -226,7 +226,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -263,7 +263,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -296,7 +296,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -333,7 +333,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -366,7 +366,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -403,7 +403,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -436,7 +436,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -473,7 +473,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -506,7 +506,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -543,7 +543,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -576,7 +576,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -613,7 +613,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -646,7 +646,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -683,7 +683,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5);
@@ -716,7 +716,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.hit")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.hit")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.5, false);
@@ -753,7 +753,7 @@ public class PlaySoundBelowProcedure {
                                                                 _entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                                     }
                                                 }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.break")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.break")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.8);
@@ -786,7 +786,7 @@ public class PlaySoundBelowProcedure {
                                                         .comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                             }
                                         }.compareDistOf(x, y, z)).findFirst().orElse(null)).getZ()),
-                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("block.deepslate.break")),
+                                ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("block.deepslate.break")),
                                 SoundSource.BLOCKS,
                                 (float) (double) GhostPlayersConfigConfiguration.BLOCKBREAKINGDISTANCE.get(),
                                 (float) 0.8, false);

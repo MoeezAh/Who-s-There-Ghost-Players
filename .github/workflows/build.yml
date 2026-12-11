@@ -8,8 +8,16 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Minecraft ${{ matrix.minecraft }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - minecraft: "1.20.1"
+            gradle_args: ""
+          - minecraft: "1.20"
+            gradle_args: "-Pmc_target=1.20"
 
     steps:
       - name: Check out repository
@@ -26,4 +34,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build
-        run: ./gradlew build
+        run: ./gradlew ${{ matrix.gradle_args }} build
+
+      - name: Upload runtime jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-${{ matrix.minecraft }}-jars
+          path: |
+            **/build/libs/*.jar
+            !**/build/libs/*-sources.jar
+          if-no-files-found: error

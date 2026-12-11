@@ -256,7 +256,7 @@ public class WhosThereModVariables {
         @SubscribeEvent
         public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
             if (event.getObject() instanceof Player && !(event.getObject() instanceof FakePlayer))
-                event.addCapability(ResourceLocation.fromNamespaceAndPath("whos_there", "player_variables"),
+                event.addCapability(ResourceLocation.tryParse("whos_there:player_variables"),
                         new PlayerVariablesProvider());
         }
 

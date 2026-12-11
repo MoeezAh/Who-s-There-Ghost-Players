@@ -87,14 +87,14 @@ public class RandomEventsProcedure {
                                                 entity.getPersistentData().getDouble("whos_there:stonebreak"),
                                                 entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                         ForgeRegistries.SOUND_EVENTS
-                                                .getValue(ResourceLocation.parse("block.stone.hit")),
+                                                .getValue(ResourceLocation.tryParse("block.stone.hit")),
                                         SoundSource.BLOCKS, (float) 1.4, 1);
                             } else {
                                 _level.playLocalSound((entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                         (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                         (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                         ForgeRegistries.SOUND_EVENTS
-                                                .getValue(ResourceLocation.parse("block.stone.hit")),
+                                                .getValue(ResourceLocation.tryParse("block.stone.hit")),
                                         SoundSource.BLOCKS, (float) 1.4, 1, false);
                             }
                         }
@@ -107,7 +107,7 @@ public class RandomEventsProcedure {
                                                     entity.getPersistentData().getDouble("whos_there:stonebreak"),
                                                     entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             ForgeRegistries.SOUND_EVENTS
-                                                    .getValue(ResourceLocation.parse("block.stone.hit")),
+                                                    .getValue(ResourceLocation.tryParse("block.stone.hit")),
                                             SoundSource.BLOCKS, (float) 1.4, 1);
                                 } else {
                                     _level.playLocalSound(
@@ -115,7 +115,7 @@ public class RandomEventsProcedure {
                                             (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             ForgeRegistries.SOUND_EVENTS
-                                                    .getValue(ResourceLocation.parse("block.stone.hit")),
+                                                    .getValue(ResourceLocation.tryParse("block.stone.hit")),
                                             SoundSource.BLOCKS, (float) 1.4, 1, false);
                                 }
                             }
@@ -129,7 +129,7 @@ public class RandomEventsProcedure {
                                                     entity.getPersistentData().getDouble("whos_there:stonebreak"),
                                                     entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             ForgeRegistries.SOUND_EVENTS
-                                                    .getValue(ResourceLocation.parse("block.stone.hit")),
+                                                    .getValue(ResourceLocation.tryParse("block.stone.hit")),
                                             SoundSource.BLOCKS, (float) 1.4, 1);
                                 } else {
                                     _level.playLocalSound(
@@ -137,7 +137,7 @@ public class RandomEventsProcedure {
                                             (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             ForgeRegistries.SOUND_EVENTS
-                                                    .getValue(ResourceLocation.parse("block.stone.hit")),
+                                                    .getValue(ResourceLocation.tryParse("block.stone.hit")),
                                             SoundSource.BLOCKS, (float) 1.4, 1, false);
                                 }
                             }
@@ -151,7 +151,7 @@ public class RandomEventsProcedure {
                                                     entity.getPersistentData().getDouble("whos_there:stonebreak"),
                                                     entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             ForgeRegistries.SOUND_EVENTS
-                                                    .getValue(ResourceLocation.parse("block.stone.break")),
+                                                    .getValue(ResourceLocation.tryParse("block.stone.break")),
                                             SoundSource.BLOCKS, (float) 1.4, 1);
                                 } else {
                                     _level.playLocalSound(
@@ -159,7 +159,7 @@ public class RandomEventsProcedure {
                                             (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             (entity.getPersistentData().getDouble("whos_there:stonebreak")),
                                             ForgeRegistries.SOUND_EVENTS
-                                                    .getValue(ResourceLocation.parse("block.stone.break")),
+                                                    .getValue(ResourceLocation.tryParse("block.stone.break")),
                                             SoundSource.BLOCKS, (float) 1.4, 1, false);
                                 }
                             }
@@ -191,7 +191,7 @@ public class RandomEventsProcedure {
                                             entity.getY() + Mth.nextInt(RandomSource.create(), -2, 2),
                                             entity.getZ() + Mth.nextInt(RandomSource.create(), -15, 15)),
                                     ForgeRegistries.SOUND_EVENTS.getValue(
-                                            ResourceLocation.parse("whos_there:cave_ambience")),
+                                            ResourceLocation.tryParse("whos_there:cave_ambience")),
                                     SoundSource.BLOCKS, (float) 1.4,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                         } else {
@@ -199,7 +199,7 @@ public class RandomEventsProcedure {
                                     (entity.getY() + Mth.nextInt(RandomSource.create(), -2, 2)),
                                     (entity.getZ() + Mth.nextInt(RandomSource.create(), -15, 15)),
                                     ForgeRegistries.SOUND_EVENTS.getValue(
-                                            ResourceLocation.parse("whos_there:cave_ambience")),
+                                            ResourceLocation.tryParse("whos_there:cave_ambience")),
                                     SoundSource.BLOCKS, (float) 1.4,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                         }

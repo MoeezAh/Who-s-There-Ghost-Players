@@ -84,7 +84,7 @@ public class GhostPlayerEntity extends PathfinderMob {
 
     @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.parse("particle.soul_escape"));
+        return ForgeRegistries.SOUND_EVENTS.getValue(ResourceLocation.tryParse("particle.soul_escape"));
     }
 
     @Override

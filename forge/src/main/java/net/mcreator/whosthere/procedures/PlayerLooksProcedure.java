@@ -126,7 +126,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("entity.creeper.primed")),
+                                                                    ResourceLocation.tryParse("entity.creeper.primed")),
                                                             SoundSource.HOSTILE, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -148,7 +148,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("entity.creeper.primed")),
+                                                                    ResourceLocation.tryParse("entity.creeper.primed")),
                                                             SoundSource.HOSTILE, 1, 1, false);
                                                 }
                                             }
@@ -189,7 +189,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -211,7 +211,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
                                             }
@@ -248,7 +248,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -270,7 +270,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
                                             }
@@ -307,7 +307,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -329,7 +329,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
                                             }
@@ -366,7 +366,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -388,7 +388,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
                                             }
@@ -425,7 +425,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -447,7 +447,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
                                             }
@@ -484,7 +484,7 @@ public class PlayerLooksProcedure {
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
                                                     _level.playLocalSound(
@@ -506,7 +506,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
                                                             ForgeRegistries.SOUND_EVENTS.getValue(
-                                                                    ResourceLocation.parse("block.stone.step")),
+                                                                    ResourceLocation.tryParse("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
                                             }
@@ -523,12 +523,12 @@ public class PlayerLooksProcedure {
                                                 if (!_level.isClientSide()) {
                                                     _level.playSound(null, BlockPos.containing(x, y, z),
                                                             ForgeRegistries.SOUND_EVENTS
-                                                                    .getValue(ResourceLocation.parse("ambient.cave")),
+                                                                    .getValue(ResourceLocation.tryParse("ambient.cave")),
                                                             SoundSource.AMBIENT, 2, 1);
                                                 } else {
                                                     _level.playLocalSound(x, y, z,
                                                             ForgeRegistries.SOUND_EVENTS
-                                                                    .getValue(ResourceLocation.parse("ambient.cave")),
+                                                                    .getValue(ResourceLocation.tryParse("ambient.cave")),
                                                             SoundSource.AMBIENT, 2, 1, false);
                                                 }
                                             }

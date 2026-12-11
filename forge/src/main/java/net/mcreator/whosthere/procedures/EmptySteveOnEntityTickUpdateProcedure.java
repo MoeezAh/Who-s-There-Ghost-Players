@@ -144,7 +144,7 @@ public class EmptySteveOnEntityTickUpdateProcedure {
     private static void playCaveSound(LevelAccessor world, Vec3 position) {
         if (world instanceof Level level) {
             var sound = ForgeRegistries.SOUND_EVENTS
-                    .getValue(ResourceLocation.parse("minecraft:ambient.cave"));
+                    .getValue(ResourceLocation.tryParse("minecraft:ambient.cave"));
             float pitch = (float) Mth.nextDouble(RandomSource.create(), 0.8, 1);
             if (!level.isClientSide()) {
                 level.playSound(null, BlockPos.containing(position), sound, SoundSource.AMBIENT, 2, pitch);

@@ -128,7 +128,7 @@ public class WhiteEyeOnEntityTickUpdateProcedure {
     private static void playGhostScream(LevelAccessor world, Entity target) {
         if (world instanceof Level level) {
             var sound = ForgeRegistries.SOUND_EVENTS
-                    .getValue(ResourceLocation.parse("whos_there:ghost_scream"));
+                    .getValue(ResourceLocation.tryParse("whos_there:ghost_scream"));
             if (!level.isClientSide()) {
                 level.playSound(null, BlockPos.containing(target.getX(), target.getY(), target.getZ()), sound,
                         SoundSource.NEUTRAL, 1, 1);

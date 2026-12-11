@@ -20,6 +20,6 @@ public class GhostPlayerRenderer extends HumanoidMobRenderer<GhostPlayerEntity, 
 
     @Override
     public ResourceLocation getTextureLocation(GhostPlayerEntity entity) {
-        return ResourceLocation.parse("whos_there:textures/entities/invisible_entity.png");
+        return ResourceLocation.tryParse("whos_there:textures/entities/invisible_entity.png");
     }
 }

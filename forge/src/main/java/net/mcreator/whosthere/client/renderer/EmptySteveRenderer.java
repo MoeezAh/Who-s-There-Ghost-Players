@@ -20,6 +20,6 @@ public class EmptySteveRenderer extends HumanoidMobRenderer<EmptySteveEntity, Hu
 
     @Override
     public ResourceLocation getTextureLocation(EmptySteveEntity entity) {
-        return ResourceLocation.parse("whos_there:textures/entities/empty_steve.png");
+        return ResourceLocation.tryParse("whos_there:textures/entities/empty_steve.png");
     }
 }

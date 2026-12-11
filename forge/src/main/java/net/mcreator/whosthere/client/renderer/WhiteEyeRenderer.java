@@ -24,8 +24,8 @@ public class WhiteEyeRenderer extends HumanoidMobRenderer<WhiteEyeEntity, Humano
                 new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
                 new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), context.getModelManager()));
         this.addLayer(new RenderLayer<WhiteEyeEntity, HumanoidModel<WhiteEyeEntity>>(this) {
-            final ResourceLocation LAYER_TEXTURE = ResourceLocation
-                    .parse("whos_there:textures/entities/eye_stalker.png");
+            final ResourceLocation LAYER_TEXTURE =
+                    ResourceLocation.tryParse("whos_there:textures/entities/eye_stalker.png");
 
             @Override
             public void render(PoseStack poseStack, MultiBufferSource bufferSource, int light, WhiteEyeEntity entity,
@@ -40,6 +40,6 @@ public class WhiteEyeRenderer extends HumanoidMobRenderer<WhiteEyeEntity, Humano
 
     @Override
     public ResourceLocation getTextureLocation(WhiteEyeEntity entity) {
-        return ResourceLocation.parse("whos_there:textures/entities/eye_stalker.png");
+        return ResourceLocation.tryParse("whos_there:textures/entities/eye_stalker.png");
     }
 }
