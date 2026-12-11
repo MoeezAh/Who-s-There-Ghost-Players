@@ -38,7 +38,7 @@ if (!supportedTargets.contains(mcTarget)) {
 
 include('forge')
 include('fabric')
-//include('quilt')
+include('quilt')
 
 // NeoForge does not exist for Minecraft 1.20, so it only takes part in the 1.20.1 target.
 if (mcTarget == '1.20.1') {

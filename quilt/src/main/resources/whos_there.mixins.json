@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.mcreator.whosthere.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "whos_there-refmap.json",
+  "mixins": [
+    "CommandsMixin",
+    "DefaultAttributesAccessor",
+    "PlayerListMixin"
+  ],
+  "client": [
+    "CreativeModeTabMixin",
+    "CreativeModeTabsAccessor",
+    "EntityRenderersAccessor",
+    "GuiMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

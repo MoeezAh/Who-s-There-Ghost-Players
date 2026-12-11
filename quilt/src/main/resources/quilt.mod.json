@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "group": "${mod_group_id}",
+    "metadata": {
+      "name": "${mod_name}",
+      "description": "${mod_description}",
+      "license": {
+        "name": "${mod_license}",
+        "id": "MIT",
+        "url": "${mod_repo_url}/blob/main/LICENSE"
+      },
+      "contributors": {
+        "${mod_authors}": "Owner",
+        "${mod_credits}": "Contributor"
+      },
+      "contact": {
+        "homepage": "${mod_repo_url}",
+        "issues": "${mod_repo_url}/issues",
+        "sources": "${mod_repo_url}"
+      },
+      "icon": "logo.png"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "load_type": "always",
+    "entrypoints": {
+      "init": ["net.mcreator.whosthere.WhosThereMod"],
+      "client_init": ["net.mcreator.whosthere.WhosThereModClient"],
+      "cardinal-components": ["net.mcreator.whosthere.network.WhosThereModVariables"]
+    },
+    "depends": [
+      {
+        "id": "quilt_loader",
+        "versions": ">=${quilt_loader_version}"
+      },
+      {
+        "id": "quilt_base",
+        "versions": ">=${qsl_version}"
+      },
+      {
+        "id": "quilt_lifecycle_events",
+        "versions": ">=${qsl_version}"
+      },
+      {
+        "id": "quilt_entity_events",
+        "versions": ">=${qsl_version}"
+      },
+      {
+        "id": "quilt_entity",
+        "versions": ">=${qsl_version}"
+      },
+      {
+        "id": "cardinal-components-base",
+        "versions": ">=${cardinal_components_version}"
+      },
+      {
+        "id": "cardinal-components-entity",
+        "versions": ">=${cardinal_components_version}"
+      },
+      {
+        "id": "minecraft",
+        "versions": {
+          "all": [">=1.20", "<1.20.2"]
+        }
+      },
+      {
+        "id": "java",
+        "versions": ">=17"
+      }
+    ]
+  },
+  "minecraft": {"environment": "*"},
+  "mixin": ["${mod_id}.mixins.json"],
+  "cardinal-components": ["whos_there:player_variables"]
+}
