@@ -1,10 +1,7 @@
 name: Build
 
 on:
-  push:
-
-permissions:
-  contents: read
+ [push, pull_request]
 
 jobs:
   build:
@@ -15,7 +12,7 @@ jobs:
       matrix:
         include:
           - minecraft: "1.20.1"
-            gradle_args: ""
+            gradle_args: "-Pmc_target=1.20.1"
           - minecraft: "1.20"
             gradle_args: "-Pmc_target=1.20"
 
@@ -34,7 +31,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build
-        run: ./gradlew ${{ matrix.gradle_args }} build
+        run: ./gradlew build ${{ matrix.gradle_args }}
 
       - name: Upload runtime jars
         uses: actions/upload-artifact@v4
