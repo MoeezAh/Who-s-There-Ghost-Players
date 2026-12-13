@@ -5,17 +5,8 @@ on:
 
 jobs:
   build:
-    name: Minecraft ${{ matrix.minecraft }}
+    name: Minecraft
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - minecraft: "1.20.1"
-            gradle_args: "-Pmc_target=1.20.1"
-          - minecraft: "1.20"
-            gradle_args: "-Pmc_target=1.20"
-
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,14 +21,16 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build
-        run: ./gradlew build ${{ matrix.gradle_args }}
+      - name: Build with Gradle
+        run: ./gradlew build
 
       - name: Upload runtime jars
         uses: actions/upload-artifact@v4
         with:
-          name: minecraft-${{ matrix.minecraft }}-jars
+          name: production-jars
           path: |
             **/build/libs/*.jar
             !**/build/libs/*-sources.jar
+            !**/build/libs/*-dev.jar
+            !**/build/libs/*-srg.jar
           if-no-files-found: error

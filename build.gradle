@@ -7,24 +7,7 @@
 //   gradle/targets/<target>.properties        shared overrides (minecraft_version, ...)
 //   <module>/targets/<target>.properties      per-loader overrides (loader/API versions)
 // ---------------------------------------------------------------------------
-def mcTarget = providers.gradleProperty('mc_target').getOrElse('1.20.1')
-
-def loadProperties = { File file ->
-    def props = new Properties()
-    if (file.exists()) {
-        file.withInputStream { props.load(it) }
-    }
-    props
-}
-
-def sharedOverrides = loadProperties(rootProject.file("gradle/targets/${mcTarget}.properties"))
-
 subprojects {
-    def moduleOverrides = loadProperties(file("targets/${mcTarget}.properties"))
-    (sharedOverrides + moduleOverrides).each { key, value ->
-        project.ext.set(key as String, value)
-    }
-
     apply plugin: 'java'
     apply plugin: 'maven-publish'
 

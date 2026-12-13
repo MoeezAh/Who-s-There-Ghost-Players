@@ -22,13 +22,11 @@ loom {
         }
     }
     mixin {
-        useLegacyMixinAp = true
         defaultRefmapName = "${mod_id}-refmap.json"
     }
 }
 
 repositories {
-    maven { url = "https://maven.quiltmc.org/repository/release/" }
     maven { url = "https://maven.ladysnake.org/releases" }
 }
 
