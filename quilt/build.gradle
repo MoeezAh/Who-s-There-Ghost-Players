@@ -1,14 +1,13 @@
 plugins {
     id 'maven-publish'
-    id 'org.quiltmc.loom' version '1.11.1'
+    id 'org.quiltmc.loom'
 }
-
-version = mod_version
-group = mod_group_id
 
 base {
     archivesName = "${mod_id}-quilt-${minecraft_label}"
 }
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
 
 loom {
     // Loom and Loader both use this block in order to gather more information about your mod.
@@ -27,8 +26,6 @@ loom {
         defaultRefmapName = "${mod_id}-refmap.json"
     }
 }
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 repositories {
     maven { url = "https://maven.quiltmc.org/repository/release/" }
@@ -72,18 +69,4 @@ processResources {
     filesMatching(['quilt.mod.json', 'pack.mcmeta']) {
         expand replaceProperties
     }
-}
-
-java {
-    // Still required by IDEs such as Eclipse and Visual Studio Code
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-
-    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task if it is present.
-    // If you remove this line, sources will not be generated.
-    withSourcesJar()
-
-    // If this mod is going to be a library, then it should also generate Javadocs in order to aid with development.
-    // Uncomment this line to generate them.
-    // withJavadocJar()
 }

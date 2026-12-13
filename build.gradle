@@ -28,9 +28,28 @@ subprojects {
     apply plugin: 'java'
     apply plugin: 'maven-publish'
 
-    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-    //java.withSourcesJar()
-    //java.withJavadocJar()
+    // Everything that differs per Minecraft version comes from the subproject's gradle.properties.
+    // A missing java_version fails the build with a clear message.
+    def javaVersion = Integer.parseInt(project.property('java_version').toString())
+
+    version = mod_version
+    group = mod_group_id
+
+    java {
+        // Still required by IDEs such as Eclipse and Visual Studio Code
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+
+        toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+        // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task if it is present.
+	    // If you remove this line, sources will not be generated.
+        withSourcesJar()
+        
+        // If this mod is going to be a library, then it should also generate Javadocs in order to aid with development.
+        // Uncomment this line to generate them.
+        // withJavadocJar()
+    }
 
     jar {
         from(rootProject.file("LICENSE")) {
@@ -73,6 +92,6 @@ subprojects {
     tasks.withType(JavaCompile).configureEach {
         // Use the UTF-8 charset for Java compilation
         options.encoding = 'UTF-8'
-        it.options.getRelease().set(17)
+        it.options.getRelease().set(javaVersion)
     }
 }

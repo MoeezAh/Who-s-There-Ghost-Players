@@ -1,14 +1,13 @@
 plugins {
     id 'maven-publish'
-    id 'fabric-loom' version '1.13.6'
+    id 'fabric-loom'
 }
-
-version = mod_version
-group = mod_group_id
 
 base {
     archivesName = "${mod_id}-fabric-${minecraft_label}"
 }
+
+println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
 
 loom {
     mixin {
@@ -17,11 +16,13 @@ loom {
     }
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
 repositories {
-    maven { url = "https://maven.fabricmc.net/" }
-    maven { url = "https://maven.ladysnake.org/releases" }
+    maven {
+        url = uri("https://maven.fabricmc.net/")
+    }
+    maven {
+        url = uri("https://maven.ladysnake.org/releases")
+    }
 }
 
 dependencies {
@@ -52,4 +53,3 @@ processResources {
         expand replaceProperties
     }
 }
-
