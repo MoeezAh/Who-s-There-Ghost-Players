@@ -1,4 +1,5 @@
 # Who's There?: Ghost Players
+[![Build](https://github.com/MoeezAh/Who-s-There-Ghost-Players/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/MoeezAh/Who-s-There-Ghost-Players/actions/workflows/build.yml)
 
 **A cave-horror mod that adds ghost-like players, empty player silhouettes, and lurking white eyes to Minecraft.**
 
