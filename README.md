@@ -267,7 +267,7 @@ The Quilt project intentionally uses official Mojang mappings because the source
 
 Requirements:
 
-- JDK 17
+- JDK 21
 - Gradle Wrapper included with the repository
 
 Build all four projects for Minecraft 1.20.2:
