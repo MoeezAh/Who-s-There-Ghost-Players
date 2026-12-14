@@ -1,14 +1,13 @@
 package net.mcreator.whosthere.network;
 
 import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.event.network.CustomPayloadEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 import net.minecraftforge.common.capabilities.CapabilityToken;
@@ -25,14 +24,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.Direction;
 import net.minecraft.client.Minecraft;
 
 import net.mcreator.whosthere.WhosThereMod;
-
-import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class WhosThereModVariables {
@@ -95,13 +93,11 @@ public class WhosThereModVariables {
                 SavedData mapdata = MapVariables.get(event.getEntity().level());
                 SavedData worlddata = WorldVariables.get(event.getEntity().level());
                 if (mapdata != null)
-                    WhosThereMod.PACKET_HANDLER.send(
-                            PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.getEntity()),
-                            new SavedDataSyncMessage(0, mapdata));
+                    WhosThereMod.PACKET_HANDLER.send(new SavedDataSyncMessage(0, mapdata),
+                            PacketDistributor.PLAYER.with((ServerPlayer) event.getEntity()));
                 if (worlddata != null)
-                    WhosThereMod.PACKET_HANDLER.send(
-                            PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.getEntity()),
-                            new SavedDataSyncMessage(1, worlddata));
+                    WhosThereMod.PACKET_HANDLER.send(new SavedDataSyncMessage(1, worlddata),
+                            PacketDistributor.PLAYER.with((ServerPlayer) event.getEntity()));
             }
         }
 
@@ -110,9 +106,8 @@ public class WhosThereModVariables {
             if (!event.getEntity().level().isClientSide()) {
                 SavedData worlddata = WorldVariables.get(event.getEntity().level());
                 if (worlddata != null)
-                    WhosThereMod.PACKET_HANDLER.send(
-                            PacketDistributor.PLAYER.with(() -> (ServerPlayer) event.getEntity()),
-                            new SavedDataSyncMessage(1, worlddata));
+                    WhosThereMod.PACKET_HANDLER.send(new SavedDataSyncMessage(1, worlddata),
+                            PacketDistributor.PLAYER.with((ServerPlayer) event.getEntity()));
             }
         }
     }
@@ -137,15 +132,16 @@ public class WhosThereModVariables {
         public void syncData(LevelAccessor world) {
             this.setDirty();
             if (world instanceof Level level && !level.isClientSide())
-                WhosThereMod.PACKET_HANDLER.send(PacketDistributor.DIMENSION.with(level::dimension),
-                        new SavedDataSyncMessage(1, this));
+                WhosThereMod.PACKET_HANDLER.send(new SavedDataSyncMessage(1, this),
+                        PacketDistributor.DIMENSION.with(level.dimension()));
         }
 
         static WorldVariables clientSide = new WorldVariables();
 
         public static WorldVariables get(LevelAccessor world) {
             if (world instanceof ServerLevel level) {
-                return level.getDataStorage().computeIfAbsent(e -> WorldVariables.load(e), WorldVariables::new,
+                return level.getDataStorage().computeIfAbsent(
+                        new SavedData.Factory<>(WorldVariables::new, WorldVariables::load, DataFixTypes.LEVEL),
                         DATA_NAME);
             } else {
                 return clientSide;
@@ -191,7 +187,8 @@ public class WhosThereModVariables {
         public void syncData(LevelAccessor world) {
             this.setDirty();
             if (world instanceof Level && !world.isClientSide())
-                WhosThereMod.PACKET_HANDLER.send(PacketDistributor.ALL.noArg(), new SavedDataSyncMessage(0, this));
+                WhosThereMod.PACKET_HANDLER.send(new SavedDataSyncMessage(0, this),
+                        PacketDistributor.ALL.noArg());
         }
 
         static MapVariables clientSide = new MapVariables();
@@ -199,7 +196,9 @@ public class WhosThereModVariables {
         public static MapVariables get(LevelAccessor world) {
             if (world instanceof ServerLevelAccessor serverLevelAcc) {
                 return serverLevelAcc.getLevel().getServer().getLevel(Level.OVERWORLD).getDataStorage()
-                        .computeIfAbsent(e -> MapVariables.load(e), MapVariables::new, DATA_NAME);
+                        .computeIfAbsent(
+                                new SavedData.Factory<>(MapVariables::new, MapVariables::load, DataFixTypes.LEVEL),
+                                DATA_NAME);
             } else {
                 return clientSide;
             }
@@ -233,17 +232,13 @@ public class WhosThereModVariables {
                 buffer.writeNbt(message.data.save(new CompoundTag()));
         }
 
-        public static void handler(SavedDataSyncMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
-            NetworkEvent.Context context = contextSupplier.get();
-            context.enqueueWork(() -> {
-                if (!context.getDirection().getReceptionSide().isServer() && message.data != null) {
-                    if (message.type == 0)
-                        MapVariables.clientSide = (MapVariables) message.data;
-                    else
-                        WorldVariables.clientSide = (WorldVariables) message.data;
-                }
-            });
-            context.setPacketHandled(true);
+        public static void handler(SavedDataSyncMessage message, CustomPayloadEvent.Context context) {
+            if (context.isClientSide() && message.data != null) {
+                if (message.type == 0)
+                    MapVariables.clientSide = (MapVariables) message.data;
+                else
+                    WorldVariables.clientSide = (WorldVariables) message.data;
+            }
         }
     }
 
@@ -255,7 +250,7 @@ public class WhosThereModVariables {
     private static class PlayerVariablesProvider implements ICapabilitySerializable<Tag> {
         @SubscribeEvent
         public static void onAttachCapabilities(AttachCapabilitiesEvent<Entity> event) {
-            if (event.getObject() instanceof Player && !(event.getObject() instanceof FakePlayer))
+            if (event.getObject() instanceof Player)
                 event.addCapability(ResourceLocation.tryParse("whos_there:player_variables"),
                         new PlayerVariablesProvider());
         }
@@ -289,8 +284,8 @@ public class WhosThereModVariables {
 
         public void syncPlayerVariables(Entity entity) {
             if (entity instanceof ServerPlayer serverPlayer)
-                WhosThereMod.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> serverPlayer),
-                        new PlayerVariablesSyncMessage(this));
+                WhosThereMod.PACKET_HANDLER.send(new PlayerVariablesSyncMessage(this),
+                        PacketDistributor.PLAYER.with(serverPlayer));
         }
 
         public Tag writeNBT() {
@@ -331,21 +326,18 @@ public class WhosThereModVariables {
             buffer.writeNbt((CompoundTag) message.data.writeNBT());
         }
 
-        public static void handler(PlayerVariablesSyncMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
-            NetworkEvent.Context context = contextSupplier.get();
-            context.enqueueWork(() -> {
-                if (!context.getDirection().getReceptionSide().isServer()) {
-                    PlayerVariables variables = ((PlayerVariables) Minecraft.getInstance().player
-                            .getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables()));
-                    variables.GhostSpawn = message.data.GhostSpawn;
-                    variables.SpawnActive = message.data.SpawnActive;
-                    variables.randomEvent = message.data.randomEvent;
-                    variables.eventPlaying = message.data.eventPlaying;
-                    variables.randomEventChoose = message.data.randomEventChoose;
-                    variables.eyes = message.data.eyes;
-                }
-            });
-            context.setPacketHandled(true);
+        public static void handler(PlayerVariablesSyncMessage message, CustomPayloadEvent.Context context) {
+            Player player = Minecraft.getInstance().player;
+            if (context.isClientSide() && player != null) {
+                PlayerVariables variables = (PlayerVariables) player
+                        .getCapability(PLAYER_VARIABLES_CAPABILITY, null).orElse(new PlayerVariables());
+                variables.GhostSpawn = message.data.GhostSpawn;
+                variables.SpawnActive = message.data.SpawnActive;
+                variables.randomEvent = message.data.randomEvent;
+                variables.eventPlaying = message.data.eventPlaying;
+                variables.randomEventChoose = message.data.randomEventChoose;
+                variables.eyes = message.data.eyes;
+            }
         }
     }
 }

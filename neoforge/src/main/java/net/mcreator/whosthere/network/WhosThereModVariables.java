@@ -1,19 +1,19 @@
 package net.mcreator.whosthere.network;
 
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.AttachCapabilitiesEvent;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
-import net.minecraftforge.common.capabilities.ICapabilitySerializable;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.Capability;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.NetworkEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.AttachCapabilitiesEvent;
+import net.neoforged.neoforge.common.util.LazyOptional;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.capabilities.ICapabilitySerializable;
+import net.neoforged.neoforge.common.capabilities.CapabilityToken;
+import net.neoforged.neoforge.common.capabilities.CapabilityManager;
+import net.neoforged.neoforge.common.capabilities.Capability;
 
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.nbt.Tag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.Direction;
@@ -145,7 +146,8 @@ public class WhosThereModVariables {
 
         public static WorldVariables get(LevelAccessor world) {
             if (world instanceof ServerLevel level) {
-                return level.getDataStorage().computeIfAbsent(e -> WorldVariables.load(e), WorldVariables::new,
+                return level.getDataStorage().computeIfAbsent(
+                        new SavedData.Factory<>(WorldVariables::new, WorldVariables::load, DataFixTypes.LEVEL),
                         DATA_NAME);
             } else {
                 return clientSide;
@@ -199,7 +201,9 @@ public class WhosThereModVariables {
         public static MapVariables get(LevelAccessor world) {
             if (world instanceof ServerLevelAccessor serverLevelAcc) {
                 return serverLevelAcc.getLevel().getServer().getLevel(Level.OVERWORLD).getDataStorage()
-                        .computeIfAbsent(e -> MapVariables.load(e), MapVariables::new, DATA_NAME);
+                        .computeIfAbsent(
+                                new SavedData.Factory<>(MapVariables::new, MapVariables::load, DataFixTypes.LEVEL),
+                                DATA_NAME);
             } else {
                 return clientSide;
             }

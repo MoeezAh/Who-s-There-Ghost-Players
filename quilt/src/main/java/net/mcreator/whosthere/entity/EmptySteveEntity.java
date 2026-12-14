@@ -50,11 +50,6 @@ public class EmptySteveEntity extends PathfinderMob {
     }
 
     @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
-    }
-
-    @Override
     public boolean hurt(DamageSource damagesource, float amount) {
         double x = this.getX();
         double y = this.getY();

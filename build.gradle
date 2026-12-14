@@ -1,11 +1,8 @@
 // ---------------------------------------------------------------------------
-// Build target overrides
+// Loader project configuration
 //
-// Default values (Minecraft 1.20.1 toolchain) live in gradle.properties files.
-// With -Pmc_target=1.20 the files below override them before any module is
-// configured:
-//   gradle/targets/<target>.properties        shared overrides (minecraft_version, ...)
-//   <module>/targets/<target>.properties      per-loader overrides (loader/API versions)
+// Minecraft and loader versions are declared in the root and per-loader
+// gradle.properties files. This branch builds a single Minecraft target.
 // ---------------------------------------------------------------------------
 subprojects {
     apply plugin: 'java'

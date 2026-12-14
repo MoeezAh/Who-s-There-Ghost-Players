@@ -27,19 +27,21 @@ loom {
 }
 
 repositories {
+    mavenCentral()
     maven { url = "https://maven.ladysnake.org/releases" }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
+    compileOnly "com.demonwav.mcdev:annotations:1.0"
     modImplementation "org.quiltmc:quilt-loader:${quilt_loader_version}"
 
     // Keep the runtime QSL set minimal because CCA brings Fabric networking compatibility modules.
     modImplementation "org.quiltmc.qsl.core:qsl_base:${qsl_version}"
     modImplementation "org.quiltmc.qsl.core:lifecycle_events:${qsl_version}"
     modImplementation "org.quiltmc.qsl.entity:entity_events:${qsl_version}"
-    modImplementation "org.quiltmc.qsl.entity:entity:${qsl_version}"
+    modImplementation "org.quiltmc.qsl:entity:${qsl_version}"
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cardinal_components_version}"
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cardinal_components_version}"
 }

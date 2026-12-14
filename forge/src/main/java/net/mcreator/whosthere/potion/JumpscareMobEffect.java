@@ -3,7 +3,6 @@ package net.mcreator.whosthere.potion;
 
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -12,7 +11,6 @@ import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.mcreator.whosthere.procedures.JumpscareOnEffectActiveTickProcedure;
-import net.mcreator.whosthere.procedures.JumpscareEffectExpiresProcedure;
 
 public class JumpscareMobEffect extends MobEffect {
 	public JumpscareMobEffect() {
@@ -25,13 +23,7 @@ public class JumpscareMobEffect extends MobEffect {
 	}
 
 	@Override
-	public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
-		super.removeAttributeModifiers(entity, attributeMap, amplifier);
-		JumpscareEffectExpiresProcedure.execute(entity);
-	}
-
-	@Override
-	public boolean isDurationEffectTick(int duration, int amplifier) {
+	public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
 		return true;
 	}
 

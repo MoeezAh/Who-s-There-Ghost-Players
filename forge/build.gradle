@@ -2,7 +2,6 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'net.minecraftforge.gradle'
-    id 'org.spongepowered.mixin'
 }
 
 base {
@@ -115,10 +114,6 @@ repositories {
     //     dir 'libs'
     // }
     maven {
-        name = 'Sponge / Mixin'
-        url = uri('https://repo.spongepowered.org/repository/maven-public/')
-    }
-    maven {
         url = uri('https://cursemaven.com')
     }
 }
@@ -145,7 +140,6 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT:processor")
 }
 
 tasks.withType(ProcessResources).configureEach {

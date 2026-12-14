@@ -17,6 +17,7 @@ loom {
 }
 
 repositories {
+    mavenCentral()
     maven {
         url = uri("https://maven.fabricmc.net/")
     }
@@ -28,6 +29,7 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
+    compileOnly "com.demonwav.mcdev:annotations:1.0"
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.2"
@@ -50,6 +52,6 @@ processResources {
     inputs.properties replaceProperties
 
     filesMatching(['fabric.mod.json', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
+        expand replaceProperties
     }
 }

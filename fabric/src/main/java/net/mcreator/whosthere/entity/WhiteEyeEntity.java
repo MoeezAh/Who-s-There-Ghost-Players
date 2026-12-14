@@ -46,11 +46,6 @@ public class WhiteEyeEntity extends PathfinderMob {
     }
 
     @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
-    }
-
-    @Override
     public boolean hurt(DamageSource damagesource, float amount) {
         if (damagesource.is(DamageTypes.IN_FIRE))
             return false;

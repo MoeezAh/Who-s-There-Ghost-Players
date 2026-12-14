@@ -2,7 +2,7 @@ package net.mcreator.whosthere.procedures;
 
 import java.util.Comparator;
 
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -143,8 +143,8 @@ public class EmptySteveOnEntityTickUpdateProcedure {
 
     private static void playCaveSound(LevelAccessor world, Vec3 position) {
         if (world instanceof Level level) {
-            var sound = ForgeRegistries.SOUND_EVENTS
-                    .getValue(new ResourceLocation("minecraft", "ambient.cave"));
+            var sound = BuiltInRegistries.SOUND_EVENT
+                    .get(new ResourceLocation("minecraft", "ambient.cave"));
             float pitch = (float) Mth.nextDouble(RandomSource.create(), 0.8, 1);
             if (!level.isClientSide()) {
                 level.playSound(null, BlockPos.containing(position), sound, SoundSource.AMBIENT, 2, pitch);

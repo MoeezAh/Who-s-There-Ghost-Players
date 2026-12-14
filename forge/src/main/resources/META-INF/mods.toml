@@ -12,11 +12,6 @@ credits = "${mod_credits}" #optional
 authors="${mod_authors}"
 description='''${mod_description}'''
 
-# Register the mixin config with Forge's built-in Mixin integration.
-# the config is declared both here and in the manifest
-[[mixins]]
-config="${mod_id}.mixins.json"
-
 [[dependencies.${mod_id}]]
 modId="forge"
 mandatory=true

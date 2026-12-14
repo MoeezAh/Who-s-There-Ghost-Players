@@ -1,10 +1,12 @@
 
 package net.mcreator.whosthere.entity;
 
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.network.PlayMessages;
+import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent;
+import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent.Operation;
+import net.neoforged.neoforge.network.NetworkHooks;
 
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -46,7 +48,6 @@ public class EmptyAlexEntity extends PathfinderMob {
 
     public EmptyAlexEntity(EntityType<EmptyAlexEntity> type, Level world) {
         super(type, world);
-        setMaxUpStep(0.6f);
         xpReward = 0;
         setNoAi(false);
     }
@@ -65,11 +66,6 @@ public class EmptyAlexEntity extends PathfinderMob {
     @Override
     public MobType getMobType() {
         return MobType.UNDEFINED;
-    }
-
-    @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
     }
 
     @Override
@@ -123,6 +119,7 @@ public class EmptyAlexEntity extends PathfinderMob {
         EmptySteveEntityDiesProcedure.execute(this);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason,
             @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
@@ -138,12 +135,12 @@ public class EmptyAlexEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        return true;
+    public boolean canDrownInFluidType(FluidType type) {
+        return type != NeoForgeMod.WATER_TYPE.value() && type.canDrownIn(this);
     }
 
     @Override
-    public boolean isPushedByFluid() {
+    public boolean isPushedByFluid(FluidType type) {
         return false;
     }
 

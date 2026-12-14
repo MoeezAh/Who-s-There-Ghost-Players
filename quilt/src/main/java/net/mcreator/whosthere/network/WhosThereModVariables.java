@@ -10,6 +10,7 @@ import dev.onyxstudios.cca.api.v3.entity.EntityComponentInitializer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -63,7 +64,9 @@ public class WhosThereModVariables implements EntityComponentInitializer {
 
         public static WorldVariables get(net.minecraft.world.level.LevelAccessor world) {
             if (world instanceof net.minecraft.server.level.ServerLevel level)
-                return level.getDataStorage().computeIfAbsent(WorldVariables::load, WorldVariables::new, DATA_NAME);
+                return level.getDataStorage().computeIfAbsent(
+                        new SavedData.Factory<>(WorldVariables::new, WorldVariables::load, DataFixTypes.LEVEL),
+                        DATA_NAME);
             return clientSide;
         }
     }
@@ -112,7 +115,9 @@ public class WhosThereModVariables implements EntityComponentInitializer {
         public static MapVariables get(net.minecraft.world.level.LevelAccessor world) {
             if (world instanceof ServerLevelAccessor serverLevelAcc)
                 return serverLevelAcc.getLevel().getServer().getLevel(Level.OVERWORLD).getDataStorage()
-                        .computeIfAbsent(MapVariables::load, MapVariables::new, DATA_NAME);
+                        .computeIfAbsent(
+                                new SavedData.Factory<>(MapVariables::new, MapVariables::load, DataFixTypes.LEVEL),
+                                DATA_NAME);
             return clientSide;
         }
     }

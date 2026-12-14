@@ -1,9 +1,9 @@
 package net.mcreator.whosthere.procedures;
 
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.ICancellableEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
@@ -34,7 +34,7 @@ public class EntitiesAttemptSpawningNextToEmptyPlayerProcedure {
         execute(null, world, x, y, z, entity);
     }
 
-    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z,
+    private static void execute(@Nullable ICancellableEvent event, LevelAccessor world, double x, double y, double z,
             Entity entity) {
         if (entity == null)
             return;
@@ -49,10 +49,8 @@ public class EntitiesAttemptSpawningNextToEmptyPlayerProcedure {
                     .isEmpty()
                     || !world.getEntitiesOfClass(EmptySteveEntity.class, AABB.ofSize(new Vec3(x, y, z), 60, 60, 60),
                             e -> true).isEmpty()) {
-                if (event != null && event.isCancelable()) {
+                if (event != null) {
                     event.setCanceled(true);
-                } else if (event != null && event.hasResult()) {
-                    event.setResult(Event.Result.DENY);
                 }
             }
         }

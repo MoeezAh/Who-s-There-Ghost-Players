@@ -61,11 +61,6 @@ public class GhostPlayerEntity extends PathfinderMob {
     }
 
     @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
-    }
-
-    @Override
     public SoundEvent getHurtSound(DamageSource ds) {
         return BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("minecraft", "particle.soul_escape"));
     }

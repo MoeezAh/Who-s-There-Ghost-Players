@@ -1,9 +1,9 @@
 package net.mcreator.whosthere.procedures;
 
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.ICancellableEvent;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 
 import net.minecraft.world.entity.Entity;
 
@@ -27,14 +27,12 @@ public class WhiteEyesFallsProcedure {
 		execute(null, entity);
 	}
 
-	private static void execute(@Nullable Event event, Entity entity) {
+	private static void execute(@Nullable ICancellableEvent event, Entity entity) {
 		if (entity == null)
 			return;
 		if (entity instanceof WhiteEyeEntity || entity instanceof GhostPlayerEntity || entity instanceof EmptySteveEntity || entity instanceof EmptyAlexEntity) {
-			if (event != null && event.isCancelable()) {
+			if (event != null) {
 				event.setCanceled(true);
-			} else if (event != null && event.hasResult()) {
-				event.setResult(Event.Result.DENY);
 			}
 		}
 	}

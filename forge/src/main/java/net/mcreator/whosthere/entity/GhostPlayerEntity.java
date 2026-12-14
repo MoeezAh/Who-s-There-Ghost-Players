@@ -1,10 +1,10 @@
 
 package net.mcreator.whosthere.entity;
 
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.fluids.FluidType;
 
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.Level;
@@ -31,8 +31,6 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
 
@@ -44,10 +42,6 @@ import net.mcreator.whosthere.init.WhosThereModEntities;
 import javax.annotation.Nullable;
 
 public class GhostPlayerEntity extends PathfinderMob {
-    public GhostPlayerEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(WhosThereModEntities.GHOST_PLAYER.get(), world);
-    }
-
     public GhostPlayerEntity(EntityType<GhostPlayerEntity> type, Level world) {
         super(type, world);
         setMaxUpStep(0.6f);
@@ -55,11 +49,6 @@ public class GhostPlayerEntity extends PathfinderMob {
         setNoAi(false);
         setCustomName(Component.literal("."));
         setCustomNameVisible(true);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 
     @Override
@@ -75,11 +64,6 @@ public class GhostPlayerEntity extends PathfinderMob {
     @Override
     public MobType getMobType() {
         return MobType.UNDEFINED;
-    }
-
-    @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
     }
 
     @Override
@@ -138,6 +122,7 @@ public class GhostPlayerEntity extends PathfinderMob {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason,
             @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
@@ -153,22 +138,12 @@ public class GhostPlayerEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Level world = this.level();
-        Entity entity = this;
-        return true;
+    public boolean canDrownInFluidType(FluidType type) {
+        return type != ForgeMod.WATER_TYPE.get() && type.canDrownIn(this);
     }
 
     @Override
-    public boolean isPushedByFluid() {
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Level world = this.level();
-        Entity entity = this;
+    public boolean isPushedByFluid(FluidType type) {
         return false;
     }
 

@@ -1,46 +1,46 @@
 package net.mcreator.whosthere.configuration;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
 public class GhostPlayersConfigConfiguration {
-    public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> NAMELIST;
-    public static final ForgeConfigSpec.ConfigValue<Double> RECENTPLAYERNAMESCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> SPOOKYNAMECHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> LISTNAMECHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> GENERATERANDOMNAME;
-    public static final ForgeConfigSpec.ConfigValue<String> EMPTYPLAYERNAME;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ALLOWUSELIST;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> ONLYLIST;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SPAWNWHITEEYES;
-    public static final ForgeConfigSpec.ConfigValue<Double> GHOSTSPAWNTIMER;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> SPAWNEMPTYPLAYER;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> EMPTYPLAYERCANSPAWNSURFACE;
-    public static final ForgeConfigSpec.ConfigValue<Double> WHITEEYESCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> GHOSTPLAYERSIZE;
-    public static final ForgeConfigSpec.ConfigValue<Double> WHITEEYESSIZE;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERSIZE;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERSIZETOPLAYER;
-    public static final ForgeConfigSpec.ConfigValue<Double> WHITEEYESDESPAWN;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERDESPAWN;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERWALKCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERAGGRESSIVECHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> WHITEEYESDESPAWNCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> RANDOMSOUNDEVENT;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> BLOCKBREAKINGSOUND;
-    public static final ForgeConfigSpec.ConfigValue<Double> BLOCKBREAKINGCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> BLOCKBREAKINGDISTANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERPICKAXE;
-    public static final ForgeConfigSpec.ConfigValue<Double> WHITEEYESJUMPSCARE;
-    public static final ForgeConfigSpec.ConfigValue<Double> RANDOMSOUNDEVENTCHANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERWALKDISTANCE;
-    public static final ForgeConfigSpec.ConfigValue<Double> EMPTYPLAYERRUNDISTANCE;
-    public static final ForgeConfigSpec.ConfigValue<Boolean> EMPTYPLAYERDENYSPAWNS;
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> NAMELIST;
+    public static final ModConfigSpec.ConfigValue<Double> RECENTPLAYERNAMESCHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> SPOOKYNAMECHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> LISTNAMECHANCE;
+    public static final ModConfigSpec.ConfigValue<Boolean> GENERATERANDOMNAME;
+    public static final ModConfigSpec.ConfigValue<String> EMPTYPLAYERNAME;
+    public static final ModConfigSpec.ConfigValue<Boolean> ALLOWUSELIST;
+    public static final ModConfigSpec.ConfigValue<Boolean> ONLYLIST;
+    public static final ModConfigSpec.ConfigValue<Boolean> SPAWNWHITEEYES;
+    public static final ModConfigSpec.ConfigValue<Double> GHOSTSPAWNTIMER;
+    public static final ModConfigSpec.ConfigValue<Boolean> SPAWNEMPTYPLAYER;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERCHANCE;
+    public static final ModConfigSpec.ConfigValue<Boolean> EMPTYPLAYERCANSPAWNSURFACE;
+    public static final ModConfigSpec.ConfigValue<Double> WHITEEYESCHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> GHOSTPLAYERSIZE;
+    public static final ModConfigSpec.ConfigValue<Double> WHITEEYESSIZE;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERSIZE;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERSIZETOPLAYER;
+    public static final ModConfigSpec.ConfigValue<Double> WHITEEYESDESPAWN;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERDESPAWN;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERWALKCHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERAGGRESSIVECHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> WHITEEYESDESPAWNCHANCE;
+    public static final ModConfigSpec.ConfigValue<Boolean> RANDOMSOUNDEVENT;
+    public static final ModConfigSpec.ConfigValue<Boolean> BLOCKBREAKINGSOUND;
+    public static final ModConfigSpec.ConfigValue<Double> BLOCKBREAKINGCHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> BLOCKBREAKINGDISTANCE;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERPICKAXE;
+    public static final ModConfigSpec.ConfigValue<Double> WHITEEYESJUMPSCARE;
+    public static final ModConfigSpec.ConfigValue<Double> RANDOMSOUNDEVENTCHANCE;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERWALKDISTANCE;
+    public static final ModConfigSpec.ConfigValue<Double> EMPTYPLAYERRUNDISTANCE;
+    public static final ModConfigSpec.ConfigValue<Boolean> EMPTYPLAYERDENYSPAWNS;
     static {
-        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
 
         builder.push("Names");
         NAMELIST = builder.comment("A list of names ghost players will use").defineList("List of names", List.of(),

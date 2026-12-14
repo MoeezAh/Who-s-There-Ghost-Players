@@ -1,10 +1,10 @@
 
 package net.mcreator.whosthere.entity;
 
-import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation;
-import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.fluids.FluidType;
 
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -26,8 +26,6 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.mcreator.whosthere.procedures.EmptySteveOnEntityTickUpdateProcedure;
@@ -40,20 +38,11 @@ import net.mcreator.whosthere.init.WhosThereModEntities;
 import javax.annotation.Nullable;
 
 public class EmptySteveEntity extends PathfinderMob {
-    public EmptySteveEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(WhosThereModEntities.EMPTY_STEVE.get(), world);
-    }
-
     public EmptySteveEntity(EntityType<EmptySteveEntity> type, Level world) {
         super(type, world);
         setMaxUpStep(0.6f);
         xpReward = 0;
         setNoAi(false);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
     }
 
     @Override
@@ -65,11 +54,6 @@ public class EmptySteveEntity extends PathfinderMob {
     @Override
     public MobType getMobType() {
         return MobType.UNDEFINED;
-    }
-
-    @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
     }
 
     @Override
@@ -123,6 +107,7 @@ public class EmptySteveEntity extends PathfinderMob {
         EmptySteveEntityDiesProcedure.execute(this);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason,
             @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
@@ -138,22 +123,12 @@ public class EmptySteveEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Level world = this.level();
-        Entity entity = this;
-        return true;
+    public boolean canDrownInFluidType(FluidType type) {
+        return type != ForgeMod.WATER_TYPE.get() && type.canDrownIn(this);
     }
 
     @Override
-    public boolean isPushedByFluid() {
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Level world = this.level();
-        Entity entity = this;
+    public boolean isPushedByFluid(FluidType type) {
         return false;
     }
 

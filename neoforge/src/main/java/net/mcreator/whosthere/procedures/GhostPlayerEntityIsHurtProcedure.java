@@ -1,6 +1,6 @@
 package net.mcreator.whosthere.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
@@ -25,12 +25,12 @@ public class GhostPlayerEntityIsHurtProcedure {
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
                     _level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()),
-                            ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt")),
+                            BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.generic.hurt")),
                             SoundSource.PLAYERS, 1,
                             (float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65));
                 } else {
                     _level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()),
-                            ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt")),
+                            BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.generic.hurt")),
                             SoundSource.PLAYERS, 1,
                             (float) Mth.nextDouble(RandomSource.create(), 0.55, 0.65), false);
                 }

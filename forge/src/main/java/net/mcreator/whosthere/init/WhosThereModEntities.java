@@ -29,20 +29,20 @@ public class WhosThereModEntities {
     public static final RegistryObject<EntityType<GhostPlayerEntity>> GHOST_PLAYER = register("ghost_player",
             EntityType.Builder.<GhostPlayerEntity>of(GhostPlayerEntity::new, MobCategory.MONSTER)
                     .setShouldReceiveVelocityUpdates(true)
-                    .setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(GhostPlayerEntity::new)
+                    .setTrackingRange(64).setUpdateInterval(3)
                     .fireImmune().sized(0.6f, 1.8f));
     public static final RegistryObject<EntityType<WhiteEyeEntity>> WHITE_EYE = register("white_eye",
             EntityType.Builder.<WhiteEyeEntity>of(WhiteEyeEntity::new, MobCategory.MONSTER)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
-                    .setCustomClientFactory(WhiteEyeEntity::new).fireImmune().sized(0.6f, 1.8f));
+                    .fireImmune().sized(0.6f, 1.8f));
     public static final RegistryObject<EntityType<EmptySteveEntity>> EMPTY_STEVE = register("empty_steve",
             EntityType.Builder.<EmptySteveEntity>of(EmptySteveEntity::new, MobCategory.AMBIENT)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
-                    .setUpdateInterval(3).setCustomClientFactory(EmptySteveEntity::new).fireImmune().sized(0.6f, 1.8f));
+                    .setUpdateInterval(3).fireImmune().sized(0.6f, 1.8f));
     public static final RegistryObject<EntityType<EmptyAlexEntity>> EMPTY_ALEX = register("empty_alex",
             EntityType.Builder.<EmptyAlexEntity>of(EmptyAlexEntity::new, MobCategory.AMBIENT)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
-                    .setUpdateInterval(3).setCustomClientFactory(EmptyAlexEntity::new).fireImmune().sized(0.6f, 1.8f));
+                    .setUpdateInterval(3).fireImmune().sized(0.6f, 1.8f));
 
     private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname,
             EntityType.Builder<T> entityTypeBuilder) {

@@ -1,10 +1,12 @@
 
 package net.mcreator.whosthere.entity;
 
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.network.NetworkHooks;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.network.PlayMessages;
+import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent;
+import net.neoforged.neoforge.network.NetworkHooks;
 
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.Level;
@@ -50,7 +52,6 @@ public class GhostPlayerEntity extends PathfinderMob {
 
     public GhostPlayerEntity(EntityType<GhostPlayerEntity> type, Level world) {
         super(type, world);
-        setMaxUpStep(0.6f);
         xpReward = 0;
         setNoAi(false);
         setCustomName(Component.literal("."));
@@ -78,13 +79,8 @@ public class GhostPlayerEntity extends PathfinderMob {
     }
 
     @Override
-    public double getMyRidingOffset() {
-        return -0.35D;
-    }
-
-    @Override
     public SoundEvent getHurtSound(DamageSource ds) {
-        return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("particle.soul_escape"));
+        return BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("particle.soul_escape"));
     }
 
     @Override
@@ -138,6 +134,7 @@ public class GhostPlayerEntity extends PathfinderMob {
         return true;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason,
             @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
@@ -153,22 +150,12 @@ public class GhostPlayerEntity extends PathfinderMob {
     }
 
     @Override
-    public boolean canBreatheUnderwater() {
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Level world = this.level();
-        Entity entity = this;
-        return true;
+    public boolean canDrownInFluidType(FluidType type) {
+        return type != NeoForgeMod.WATER_TYPE.value() && type.canDrownIn(this);
     }
 
     @Override
-    public boolean isPushedByFluid() {
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Level world = this.level();
-        Entity entity = this;
+    public boolean isPushedByFluid(FluidType type) {
         return false;
     }
 

@@ -2,7 +2,7 @@
 
 **A cave-horror mod that adds ghost-like players, empty player silhouettes, and lurking white eyes to Minecraft.**
 
-This repository contains a loader-port project for **Minecraft 1.20 and 1.20.1**. It currently includes Forge, NeoForge, Fabric, and Quilt implementations.
+This branch contains loader ports for **Minecraft 1.20.2**. It currently includes Forge, NeoForge, Fabric, and Quilt implementations.
 
 > **Original mod:** [Who's There?: Ghost Players on CurseForge](https://www.curseforge.com/minecraft/mc-mods/whos-there-ghost-players)
 
@@ -20,7 +20,7 @@ On top of that, a variant of the Ghost Player simply named **White Eyes** can sp
 
 ## Supported Minecraft versions
 
-The current branch supports Minecraft **1.20 and 1.20.1**. Other Minecraft versions will be added in separate repository branches as development progresses.
+The current branch targets Minecraft **1.20.2** for all four loaders. Other Minecraft versions are developed in separate repository branches and will be added gradually as each port is completed.
 
 To find a version that supports your Minecraft release:
 
@@ -153,10 +153,10 @@ Spawn eggs bypass the normal White Eyes cancellation roll, so a White Eye spawne
 
 | Loader | Minecraft | Required dependencies |
 | --- | --- | --- |
-| Forge | 1.20 / 1.20.1 | Forge |
-| NeoForge | 1.20.1 | NeoForge |
-| Fabric | 1.20 / 1.20.1 | Fabric Loader, Fabric API, Cardinal Components API |
-| Quilt | 1.20 / 1.20.1 | Quilt Loader, required QSL modules, Cardinal Components API |
+| Forge | 1.20.2 | Forge |
+| NeoForge | 1.20.2 | NeoForge |
+| Fabric | 1.20.2 | Fabric Loader, Fabric API, Cardinal Components API |
+| Quilt | 1.20.2 | Quilt Loader, required QSL modules, Cardinal Components API |
 
 Java 17 is required.
 
@@ -231,35 +231,33 @@ Each loader project has its own source and resource trees. Loader-specific code 
 
 | Project | Minecraft | Loader/API |
 | --- | --- | --- |
-| Forge | 1.20 / 1.20.1 | ForgeGradle, official Mojang mappings |
-| NeoForge | 1.20.1 | NeoForge legacy Forge compatibility layer |
-| Fabric | 1.20 / 1.20.1 | Fabric Loom, Fabric API, Cardinal Components API |
-| Quilt | 1.20 / 1.20.1 | Quilt Loom, QSL modules, Cardinal Components API |
+| Forge | 1.20.2 | ForgeGradle, official Mojang mappings |
+| NeoForge | 1.20.2 | NeoGradle, native NeoForge APIs |
+| Fabric | 1.20.2 | Fabric Loom, Fabric API, Cardinal Components API |
+| Quilt | 1.20.2 | Quilt Loom, QSL modules, Cardinal Components API |
 
-The default Gradle target is Minecraft 1.20.1. The 1.20 compatibility target is available with `-Pmc_target=1.20`.
+The Gradle projects are configured directly for Minecraft 1.20.2; there is no alternate Minecraft target in this branch.
 
 ### Persistent data
 
-The mod stores player data through Cardinal Components API:
+World- and map-level values use Minecraft `SavedData` for every loader. Player-specific values are stored with each loader's native persistent-data mechanism:
 
-- Ghost spawn timer
-- Spawn-active state
-- Random cave event state
-- Current eye-overlay progress
+- **Forge and NeoForge:** player capabilities attached to player entities.
+- **Fabric and Quilt:** Cardinal Components API player components with synchronization and copy-on-respawn support.
 
-Entity-specific state is stored in persistent entity NBT, including:
+Player data includes the ghost spawn timer, spawn-active state, random cave-event state, and current eye-overlay progress. Entity-specific state is stored in persistent entity NBT, including:
 
 - Lifetime counters
 - Ghost notice state
 - Empty-player behavior mode
 - White Eyes aggression state
 
-This keeps gameplay state across restarts and player deaths where the relevant component lifecycle permits it.
+This keeps the state with the world/player save and preserves player values across respawns through the loader-specific clone/copy lifecycle.
 
 ### Loader implementation notes
 
 - **Forge:** uses Forge event and configuration APIs.
-- **NeoForge:** uses the NeoForge legacy Forge compatibility layer for the 1.20.1 target.
+- **NeoForge:** uses NeoForge's native packages, registries, configuration, and event APIs for 1.20.2.
 - **Fabric:** uses Fabric API events and Cardinal Components API.
 - **Quilt:** uses native Quilt Loader/QSL entrypoints and lifecycle/entity events. Quilt-owned mixins cover hooks that are not available in the selected minimal QSL module set, including command registration, HUD rendering, creative-tab insertion, entity attributes, and renderer registration.
 
@@ -272,7 +270,7 @@ Requirements:
 - JDK 17
 - Gradle Wrapper included with the repository
 
-Build every configured project for the default Minecraft 1.20.1 target:
+Build all four projects for Minecraft 1.20.2:
 
 ```bash
 ./gradlew build
@@ -293,15 +291,8 @@ Build a single loader:
 ./gradlew :quilt:build
 ```
 
-Build against the Minecraft 1.20 verification target:
-
-```bash
-./gradlew -Pmc_target=1.20 :forge:build
-./gradlew -Pmc_target=1.20 :fabric:build
-./gradlew -Pmc_target=1.20 :quilt:build
-```
-
 Artifacts are written to each loader project's `build/libs` directory.
+The GitHub Actions workflow runs the same build on every push and pull request and uploads only the runtime jars (not source jars).
 
 ### Run development clients
 

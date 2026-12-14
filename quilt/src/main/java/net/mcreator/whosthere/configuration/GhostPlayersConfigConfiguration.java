@@ -18,6 +18,7 @@ public class GhostPlayersConfigConfiguration {
         public T get() {
             return VALUES.containsKey(key) ? cast(VALUE_TYPES.get(key), VALUES.get(key), defaultValue) : defaultValue;
         }
+        @SuppressWarnings("unchecked")
         private T cast(Class<?> type, String raw, T fallback) {
             try {
                 if (type == Boolean.class) return (T) Boolean.valueOf(raw);

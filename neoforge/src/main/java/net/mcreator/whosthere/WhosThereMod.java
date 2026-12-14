@@ -19,22 +19,24 @@ import net.mcreator.whosthere.init.WhosThereModItems;
 import net.mcreator.whosthere.init.WhosThereModMobEffects;
 import net.mcreator.whosthere.init.WhosThereModSounds;
 import net.mcreator.whosthere.init.WhosThereModTabs;
+import net.mcreator.whosthere.procedures.JumpscareEffectExpiresProcedure;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.fml.util.thread.SidedThreadGroups;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.TickEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.fml.util.thread.SidedThreadGroups;
+import net.neoforged.neoforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.NetworkRegistry;
+import net.neoforged.neoforge.network.simple.SimpleChannel;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(WhosThereMod.MOD_ID)
@@ -66,7 +68,7 @@ public class WhosThereMod {
         WhosThereModMobEffects.REGISTRY.register(bus);
 
         // Register ourselves for server and other game events we are interested in
-        MinecraftForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(this);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, GhostPlayersConfigConfiguration.SPEC,
                 "Ghost Players Config.toml");
@@ -90,7 +92,10 @@ public class WhosThereMod {
 
     public static <T> void addNetworkMessage(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder,
             Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {
-        PACKET_HANDLER.registerMessage(messageID, messageType, encoder, decoder, messageConsumer);
+        PACKET_HANDLER.registerMessage(messageID, messageType,
+                (message, buffer) -> encoder.accept(message, buffer),
+                buffer -> decoder.apply(buffer),
+                (message, context) -> messageConsumer.accept(message, () -> context));
         messageID++;
     }
 
@@ -112,6 +117,17 @@ public class WhosThereMod {
             });
             actions.forEach(e -> e.getKey().run());
             workQueue.removeAll(actions);
+        }
+    }
+
+    @SubscribeEvent
+    public void onJumpscareEffectRemoved(MobEffectEvent.Remove event) {
+        if (event.getEffect() == WhosThereModMobEffects.JUMPSCARE.get() && !event.getEntity().level().isClientSide()) {
+            var entity = event.getEntity();
+            queueServerWork(1, () -> {
+                if (!entity.hasEffect(WhosThereModMobEffects.JUMPSCARE.get()))
+                    JumpscareEffectExpiresProcedure.execute(entity);
+            });
         }
     }
 }

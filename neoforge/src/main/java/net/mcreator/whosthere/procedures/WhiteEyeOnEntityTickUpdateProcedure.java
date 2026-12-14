@@ -3,7 +3,7 @@ package net.mcreator.whosthere.procedures;
 import java.util.Comparator;
 import java.util.List;
 
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
@@ -127,8 +127,8 @@ public class WhiteEyeOnEntityTickUpdateProcedure {
 
     private static void playGhostScream(LevelAccessor world, Entity target) {
         if (world instanceof Level level) {
-            var sound = ForgeRegistries.SOUND_EVENTS
-                    .getValue(new ResourceLocation("whos_there", "ghost_scream"));
+            var sound = BuiltInRegistries.SOUND_EVENT
+                    .get(new ResourceLocation("whos_there", "ghost_scream"));
             if (!level.isClientSide()) {
                 level.playSound(null, BlockPos.containing(target.getX(), target.getY(), target.getZ()), sound,
                         SoundSource.NEUTRAL, 1, 1);

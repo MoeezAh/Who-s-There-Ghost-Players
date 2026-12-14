@@ -1,10 +1,10 @@
 package net.mcreator.whosthere.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.TickEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.event.TickEvent;
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
@@ -125,7 +125,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("entity.creeper.primed")),
                                                             SoundSource.HOSTILE, 1, 1);
                                                 } else {
@@ -147,7 +147,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("entity.creeper.primed")),
                                                             SoundSource.HOSTILE, 1, 1, false);
                                                 }
@@ -188,7 +188,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
@@ -210,7 +210,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
@@ -247,7 +247,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
@@ -269,7 +269,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
@@ -306,7 +306,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
@@ -328,7 +328,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
@@ -365,7 +365,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
@@ -387,7 +387,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
@@ -424,7 +424,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
@@ -446,7 +446,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
@@ -483,7 +483,7 @@ public class PlayerLooksProcedure {
                                                                                             ClipContext.Fluid.NONE,
                                                                                             entity))
                                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1);
                                                 } else {
@@ -505,7 +505,7 @@ public class PlayerLooksProcedure {
                                                                             ClipContext.Block.OUTLINE,
                                                                             ClipContext.Fluid.NONE, entity))
                                                                     .getBlockPos().getZ()),
-                                                            ForgeRegistries.SOUND_EVENTS.getValue(
+                                                            BuiltInRegistries.SOUND_EVENT.get(
                                                                     new ResourceLocation("block.stone.step")),
                                                             SoundSource.PLAYERS, 1, 1, false);
                                                 }
@@ -522,13 +522,13 @@ public class PlayerLooksProcedure {
                                             if (world instanceof Level _level) {
                                                 if (!_level.isClientSide()) {
                                                     _level.playSound(null, BlockPos.containing(x, y, z),
-                                                            ForgeRegistries.SOUND_EVENTS
-                                                                    .getValue(new ResourceLocation("ambient.cave")),
+                                                            BuiltInRegistries.SOUND_EVENT
+                                                                    .get(new ResourceLocation("ambient.cave")),
                                                             SoundSource.AMBIENT, 2, 1);
                                                 } else {
                                                     _level.playLocalSound(x, y, z,
-                                                            ForgeRegistries.SOUND_EVENTS
-                                                                    .getValue(new ResourceLocation("ambient.cave")),
+                                                            BuiltInRegistries.SOUND_EVENT
+                                                                    .get(new ResourceLocation("ambient.cave")),
                                                             SoundSource.AMBIENT, 2, 1, false);
                                                 }
                                             }

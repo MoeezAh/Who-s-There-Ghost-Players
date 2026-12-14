@@ -4,17 +4,17 @@
  */
 package net.mcreator.whosthere.init;
 
-import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.core.registries.Registries;
 
 import net.mcreator.whosthere.entity.WhiteEyeEntity;
 import net.mcreator.whosthere.entity.GhostPlayerEntity;
@@ -24,29 +24,29 @@ import net.mcreator.whosthere.WhosThereMod;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class WhosThereModEntities {
-    public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,
+    public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(Registries.ENTITY_TYPE,
             WhosThereMod.MOD_ID);
-    public static final RegistryObject<EntityType<GhostPlayerEntity>> GHOST_PLAYER = register("ghost_player",
+    public static final DeferredHolder<EntityType<?>, EntityType<GhostPlayerEntity>> GHOST_PLAYER = register("ghost_player",
             EntityType.Builder.<GhostPlayerEntity>of(GhostPlayerEntity::new, MobCategory.MONSTER)
                     .setShouldReceiveVelocityUpdates(true)
                     .setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(GhostPlayerEntity::new)
                     .fireImmune().sized(0.6f, 1.8f));
-    public static final RegistryObject<EntityType<WhiteEyeEntity>> WHITE_EYE = register("white_eye",
+    public static final DeferredHolder<EntityType<?>, EntityType<WhiteEyeEntity>> WHITE_EYE = register("white_eye",
             EntityType.Builder.<WhiteEyeEntity>of(WhiteEyeEntity::new, MobCategory.MONSTER)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3)
                     .setCustomClientFactory(WhiteEyeEntity::new).fireImmune().sized(0.6f, 1.8f));
-    public static final RegistryObject<EntityType<EmptySteveEntity>> EMPTY_STEVE = register("empty_steve",
+    public static final DeferredHolder<EntityType<?>, EntityType<EmptySteveEntity>> EMPTY_STEVE = register("empty_steve",
             EntityType.Builder.<EmptySteveEntity>of(EmptySteveEntity::new, MobCategory.AMBIENT)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
                     .setUpdateInterval(3).setCustomClientFactory(EmptySteveEntity::new).fireImmune().sized(0.6f, 1.8f));
-    public static final RegistryObject<EntityType<EmptyAlexEntity>> EMPTY_ALEX = register("empty_alex",
+    public static final DeferredHolder<EntityType<?>, EntityType<EmptyAlexEntity>> EMPTY_ALEX = register("empty_alex",
             EntityType.Builder.<EmptyAlexEntity>of(EmptyAlexEntity::new, MobCategory.AMBIENT)
                     .setShouldReceiveVelocityUpdates(true).setTrackingRange(64)
                     .setUpdateInterval(3).setCustomClientFactory(EmptyAlexEntity::new).fireImmune().sized(0.6f, 1.8f));
 
-    private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname,
+    private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> register(String registryname,
             EntityType.Builder<T> entityTypeBuilder) {
-        return REGISTRY.register(registryname, () -> (EntityType<T>) entityTypeBuilder.build(registryname));
+        return REGISTRY.register(registryname, () -> entityTypeBuilder.build(registryname));
     }
 
     @SubscribeEvent

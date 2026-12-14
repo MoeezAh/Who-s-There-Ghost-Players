@@ -14,8 +14,6 @@ import com.mojang.brigadier.arguments.DoubleArgumentType;
 
 public class SetPlayerNameProcedureProcedure {
 	public static void execute(LevelAccessor world, CommandContext<CommandSourceStack> arguments, Entity entity) {
-		if (entity == null)
-			return;
 		if (DoubleArgumentType.getDouble(arguments, "playerNumber_1to4") == 1) {
 			WhosThereModVariables.MapVariables.get(world).playerName1 = StringArgumentType.getString(arguments, "playerName");
 			WhosThereModVariables.MapVariables.get(world).syncData(world);
