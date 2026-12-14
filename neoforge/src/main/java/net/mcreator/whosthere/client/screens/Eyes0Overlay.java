@@ -44,7 +44,7 @@ public class Eyes0Overlay {
                 GlStateManager.DestFactor.ZERO);
         RenderSystem.setShaderColor(1, 1, 1, 1);
         if (Eyes0DisplayOverlayIngameProcedure.execute(entity)) {
-            event.getGuiGraphics().blit(new ResourceLocation("whos_there:textures/screens/eyes4.png"), 0, 0, 0, 0, w,
+            event.getGuiGraphics().blit(new ResourceLocation("whos_there:textures/screens/eyes0.png"), 0, 0, 0, 0, w,
                     h, w, h);
         }
         RenderSystem.depthMask(true);

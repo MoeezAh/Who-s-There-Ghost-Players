@@ -48,10 +48,6 @@
         "versions": ">=${qsl_version}"
       },
       {
-        "id": "quilt_entity",
-        "versions": ">=${qsl_version}"
-      },
-      {
         "id": "cardinal-components-base",
         "versions": ">=${cardinal_components_version}"
       },

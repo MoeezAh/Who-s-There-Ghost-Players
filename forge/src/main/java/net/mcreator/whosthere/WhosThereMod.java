@@ -47,11 +47,11 @@ public class WhosThereMod {
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public WhosThereMod(FMLJavaModLoadingContext context) {
+    public WhosThereMod() {
         // Start of user code block mod constructor
         // End of user code block mod constructor
 
-        IEventBus bus = context.getModEventBus();
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         // Register the commonSetup method for modloading
         bus.addListener(this::commonSetup);

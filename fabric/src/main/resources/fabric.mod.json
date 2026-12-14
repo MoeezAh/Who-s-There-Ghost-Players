@@ -27,8 +27,8 @@
   "depends": {
     "fabricloader": ">=0.16.14",
     "fabric-api": "*",
-    "cardinal-components-base": ">=5.2.2",
-    "cardinal-components-entity": ">=5.2.2",
+    "cardinal-components-base": ">=${cardinal_components_version}",
+    "cardinal-components-entity": ">=${cardinal_components_version}",
     "minecraft": ["1.20.2"],
     "java": ">=17"
   }

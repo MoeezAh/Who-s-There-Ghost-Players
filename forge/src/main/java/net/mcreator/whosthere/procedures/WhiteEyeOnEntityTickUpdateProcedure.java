@@ -18,6 +18,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -61,7 +62,15 @@ public class WhiteEyeOnEntityTickUpdateProcedure {
         }
 
         List<Player> nearbyPlayers = getNearbyPlayers(world, position, 4);
-        if (!nearbyPlayers.isEmpty()
+        boolean jumpscareArmed = true;
+        if (entity instanceof Mob mob && mob.getSpawnType() == MobSpawnType.SPAWN_EGG) {
+            var data = entity.getPersistentData();
+            String jumpscareArmedKey = "whos_there:egg_spawn_jumpscare_armed";
+            if (nearbyPlayers.isEmpty())
+                data.putBoolean(jumpscareArmedKey, true);
+            jumpscareArmed = data.getBoolean(jumpscareArmedKey);
+        }
+        if (!entity.level().isClientSide() && !nearbyPlayers.isEmpty() && jumpscareArmed
                 && Math.random() < (double) GhostPlayersConfigConfiguration.WHITEEYESJUMPSCARE.get()) {
             List<Entity> nearbyEntities = world
                     .getEntitiesOfClass(Entity.class, new AABB(position, position).inflate(2), entityInRange -> true)

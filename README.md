@@ -145,7 +145,7 @@ The creative inventory's **Spawn Eggs** tab contains:
 - Empty Steve Spawn Egg
 - Empty Alex Spawn Egg
 
-Spawn eggs bypass the normal White Eyes cancellation roll, so a White Eye spawned with an egg remains present until its normal lifetime or encounter behavior removes it.
+Spawn eggs bypass the normal White Eyes cancellation roll. An egg-spawned White Eye will not immediately trigger its close-range encounter while a player remains nearby; it arms after all players leave its 4-block-wide proximity check area, then behaves normally when a player approaches again. This lets the spawned entity remain visible instead of immediately triggering a jumpscare and disappearing.
 
 ## Installation
 
