@@ -1,5 +1,7 @@
 # Who's There?: Ghost Players
 
+[![Build](https://github.com/MoeezAh/Who-s-There-Ghost-Players/actions/workflows/build.yml/badge.svg?branch=1.20.2-multiloader)](https://github.com/MoeezAh/Who-s-There-Ghost-Players/actions/workflows/build.yml)
+
 **A cave-horror mod that adds ghost-like players, empty player silhouettes, and lurking white eyes to Minecraft.**
 
 This branch contains loader ports for **Minecraft 1.20.2**. It currently includes Forge, NeoForge, Fabric, and Quilt implementations.
