@@ -1,0 +1,99 @@
+// Shared configuration for every Forge subproject.
+// Apply it from a subproject's build.gradle, after its plugins {} block:
+//     apply from: rootProject.file('gradle/forge.gradle')
+//
+// Properties a Forge subproject sets in its gradle.properties:
+//   forge_official_mappings=true   only for Minecraft 1.21.11 and older (26.x is unobfuscated)
+//   eventbus_validator_version     only for the EventBus 7 era (Minecraft 1.21.6 and later)
+
+apply from: rootProject.file('gradle/common.gradle')
+
+// ForgeGradle merges classes and resources into build/sourceSets/<sourceSet>. Avoid stale cache restores
+// and concurrent writes to that shared output directory during parallel clean builds.
+def compileJavaTask = tasks.named('compileJava')
+def processResourcesTask = tasks.named('processResources', ProcessResources)
+compileJavaTask.configure {
+    mustRunAfter processResourcesTask
+    outputs.cacheIf { false }
+}
+processResourcesTask.configure {
+    outputs.cacheIf { false }
+}
+
+base {
+    archivesName = "${mod_id}-forge-${minecraft_label}"
+}
+
+// The Java plugin already includes src/main/java. Add the shared entry point only when selected.
+def forgeEntrySource = project.findProperty('forge_entry_source') ?: 'shared'
+if (forgeEntrySource == 'shared') {
+    sourceSets.main.java.srcDir rootProject.file('shared/forge/java')
+} else if (forgeEntrySource == 'local') {
+    def localEntryPoint = project.file('src/main/java/com/github/moeezah/OfflineLanPlay.java')
+    if (!localEntryPoint.isFile()) {
+        throw new GradleException("forge_entry_source=local requires ${localEntryPoint}")
+    }
+} else {
+    throw new GradleException("Invalid forge_entry_source '${forgeEntrySource}'; expected 'shared' or 'local'.")
+}
+
+minecraft {
+    if (project.findProperty('forge_official_mappings') == 'true') {
+        mappings channel: 'official', version: project.property('minecraft_version')
+    }
+
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            // Mixin needs its config on the command line (development) or in the jar manifest (production).
+            args "--mixin.config=${mod_id}.mixins.json"
+            if (project.hasProperty('eventbus_validator_version')) {
+                systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            }
+        }
+
+        register('client')
+
+        register('server') {
+            args '--nogui'
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+
+    if (project.hasProperty('eventbus_validator_version')) {
+        annotationProcessor "net.minecraftforge:eventbus-validator:${eventbus_validator_version}"
+    }
+}
+
+tasks.named('jar', Jar) {
+    manifest {
+        // Lets Mixin find the config of the production jar.
+        attributes['MixinConfigs'] = "${mod_id}.mixins.json"
+    }
+}
+
+// Expands the ${...} placeholders in the shared META-INF/mods.toml template.
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            'mod_id', 'mod_name', 'mod_license', 'mod_version',
+            'mod_authors', 'mod_credits', 'mod_description',
+            'mod_repo_url', 'mod_issue_tracker_url',
+            'minecraft_version_range', 'forge_version_range', 'forge_loader_range',
+    ].collectEntries { key -> [(key): project.findProperty(key)] }.findAll { it.value != null }
+
+    inputs.properties replaceProperties
+    from rootProject.file('shared/forge/templates')
+    filesMatching('META-INF/mods.toml') {
+        expand replaceProperties
+    }
+}

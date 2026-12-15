@@ -1,0 +1,31 @@
+// Shared configuration for every Fabric subproject.
+// Apply it from a subproject's build.gradle, after its plugins {} block:
+//     apply from: rootProject.file('gradle/fabric.gradle')
+
+apply from: rootProject.file('gradle/common.gradle')
+
+base {
+    archivesName = "${mod_id}-fabric-${minecraft_label}"
+}
+
+// The entry classes shared by every Fabric subproject live in shared/fabric.
+sourceSets {
+    main {
+        java.srcDir rootProject.file('shared/fabric/java')
+    }
+}
+
+// Expands the ${...} placeholders in the shared fabric.mod.json template.
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            'mod_id', 'mod_name', 'mod_license', 'mod_version',
+            'mod_authors', 'mod_description', 'mod_repo_url',
+            'minecraft_semver_range', 'fabric_loader_range', 'java_version',
+    ].collectEntries { key -> [(key): project.findProperty(key)] }.findAll { it.value != null }
+
+    inputs.properties replaceProperties
+    from rootProject.file('shared/fabric/templates')
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "group": "${mod_group_id}",
+    "metadata": {
+      "name": "${mod_name}",
+      "description": "${mod_description}",
+      "license": {
+        "name": "${mod_license}",
+        "id": "LicenseRef-OfflineLanPlay",
+        "url": "${mod_repo_url}/blob/main/LICENSE",
+        "description": "Modification allowed for personal use and free, open-source projects; no commercial use; attribution required."
+      },
+      "contributors": {
+        "${mod_authors}": "Owner"
+      },
+      "contact": {
+        "homepage": "${mod_repo_url}",
+        "issues": "${mod_repo_url}/issues",
+        "sources": "${mod_repo_url}"
+      },
+      "icon": "logo.png"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "load_type": "always",
+    "entrypoints": {
+      "main": ["com.github.moeezah.OfflineLanPlay"],
+      "client": ["com.github.moeezah.OfflineLanPlayClient"]
+    },
+    "depends": [
+      {
+        "id": "quilt_loader",
+        "versions": "${quilt_loader_range}"
+      },
+      {
+        "id": "${api_dependency_id}",
+        "versions": "${api_dependency_range}"
+      },
+      {
+        "id": "minecraft",
+        "versions": {
+          "all": [">=${minecraft_min}", "<${minecraft_max_exclusive}"]
+        }
+      }
+    ]
+  },
+  "mixin": "${mod_id}.mixins.json",
+  "minecraft": {
+    "environment": "client"
+  }
+}

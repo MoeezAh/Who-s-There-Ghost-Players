@@ -1,0 +1,32 @@
+// Sources and resources shared by every loader project.
+// Applied by gradle/neoforge.gradle, gradle/fabric.gradle and gradle/quilt.gradle.
+//
+//   shared/resources                    language file and logo
+//   shared/mixin/<mixin_variant>/java   the IntegratedServer mixin for one publishServer API shape
+//   shared/mixin/templates              the mixin config; its compatibility level follows java_version
+//
+// mixin_variant is set in each project's gradle.properties:
+//   publish-legacy   publishServer(GameType, boolean, int)   Minecraft 1.20.5 to 26.1.2
+//   publish-scoped   publishServer(MultiplayerScope, int)    Minecraft 26.2 and later
+
+sourceSets.main {
+    java.srcDir rootProject.file("shared/mixin/${project.property('mixin_variant')}/java")
+    resources.srcDir rootProject.file('shared/resources')
+}
+
+// Java level written into the mixin config. It defaults to the project's Java version. A loader whose
+// Mixin library does not know that level (Forge) sets mixin_java_version in its gradle.properties.
+def mixinJavaVersion = project.findProperty('mixin_java_version') ?: project.property('java_version')
+def localMixinConfig = project.file("src/main/resources/${mod_id}.mixins.json")
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property('mixin_java_version', mixinJavaVersion)
+
+    if (!localMixinConfig.isFile()) {
+        from(rootProject.file("shared/mixin/templates/${mod_id}.mixins.json"))
+    }
+
+    filesMatching("${mod_id}.mixins.json") {
+        expand(mixin_java_version: mixinJavaVersion)
+    }
+}

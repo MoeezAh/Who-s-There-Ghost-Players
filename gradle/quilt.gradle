@@ -1,0 +1,46 @@
+// Shared configuration for every Quilt subproject.
+// Apply it from a subproject's build.gradle, after its plugins {} block:
+//     apply from: rootProject.file('gradle/quilt.gradle')
+
+apply from: rootProject.file('gradle/common.gradle')
+
+base {
+    archivesName = "${mod_id}-quilt-${minecraft_label}"
+}
+
+// The entry classes are the Fabric ones: Quilt loads them through its Fabric compatibility.
+sourceSets {
+    main {
+        java.srcDir rootProject.file('shared/fabric/java')
+    }
+}
+
+loom {
+	// Loom and Loader both use this block in order to gather more information about your mod.
+	mods {
+		// This should match your mod id.
+		"${mod_id}" {
+			// Tell Loom about each source set used by your mod here. This ensures that your mod's classes are properly transformed by Loader.
+			sourceSet("main")
+
+			// If you shade (directly include classes, not JiJ) a dependency into your mod, include it here using one of these methods:
+			// dependency("com.example.shadowedmod:1.2.3")
+			// configuration("exampleShadedConfigurationName")
+		}
+	}
+}
+
+// Expands the ${...} placeholders in the shared quilt.mod.json template.
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            'mod_id', 'mod_name', 'mod_license', 'mod_version',
+            'mod_authors', 'mod_description', 'mod_repo_url',
+            'minecraft_min', 'minecraft_max_exclusive', 'quilt_loader_range', 'java_version', 'mod_group_id', 'api_dependency_id', 'api_dependency_range'
+    ].collectEntries { key -> [(key): project.findProperty(key)] }.findAll { it.value != null }
+
+    inputs.properties replaceProperties
+    from rootProject.file('shared/quilt/templates')
+    filesMatching('quilt.mod.json') {
+        expand replaceProperties
+    }
+}
