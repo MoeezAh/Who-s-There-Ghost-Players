@@ -2,27 +2,44 @@ plugins {
     id 'java-library'
     id 'net.minecraftforge.gradle'
     id 'net.minecraftforge.renamer'
-    //id 'org.spongepowered.mixin' version '0.7.38'
 }
 
 apply from: rootProject.file('gradle/forge.gradle')
 
-dependencies {
-    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
-}
+def mixinsEnabled = project.property('mixin_variant') != 'none'
 
-renamer.enableMixinRefmaps {
-    config "${mod_id}.mixins.json"
-    refMap = "${mod_id}-refmap.json"
+if (mixinsEnabled) {
+    dependencies {
+        annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+    }
+
+    renamer.enableMixinRefmaps {
+        config "${mod_id}.mixins.json"
+        refMap = "${mod_id}-refmap.json"
+    }
 }
 
 renamer.classes(tasks.named('jar', Jar)) {
     archiveClassifier = ''
-    mappings renamer.mixin.generatedMappings
+    if (mixinsEnabled) {
+        mappings renamer.mixin.generatedMappings
+    }
 }
 
 renamer.mappings(minecraft.dependency.toSrg)
 
 tasks.named('jar', Jar) {
     archiveClassifier = 'dev'
+}
+
+def packMetadataProperties = [
+        mod_name: project.property('mod_name'),
+        pack_format_number: project.property('pack_format_number')
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties packMetadataProperties
+    filesMatching('pack.mcmeta') {
+        expand packMetadataProperties
+    }
 }

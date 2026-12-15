@@ -33,9 +33,11 @@ if (forgeEntrySource == 'shared') {
     if (!localEntryPoint.isFile()) {
         throw new GradleException("forge_entry_source=local requires ${localEntryPoint}")
     }
-} else {
-    throw new GradleException("Invalid forge_entry_source '${forgeEntrySource}'; expected 'shared' or 'local'.")
+} else if (forgeEntrySource != 'none') {
+    throw new GradleException("Invalid forge_entry_source '${forgeEntrySource}'; expected 'shared', 'local', or 'none'.")
 }
+
+def mixinsEnabled = project.property('mixin_variant') != 'none'
 
 minecraft {
     if (project.findProperty('forge_official_mappings') == 'true') {
@@ -45,8 +47,9 @@ minecraft {
     runs {
         configureEach {
             workingDir = layout.projectDirectory.dir('run')
-            // Mixin needs its config on the command line (development) or in the jar manifest (production).
-            args "--mixin.config=${mod_id}.mixins.json"
+            if (mixinsEnabled) {
+                args "--mixin.config=${mod_id}.mixins.json"
+            }
             if (project.hasProperty('eventbus_validator_version')) {
                 systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
             }
@@ -76,9 +79,10 @@ dependencies {
 }
 
 tasks.named('jar', Jar) {
-    manifest {
-        // Lets Mixin find the config of the production jar.
-        attributes['MixinConfigs'] = "${mod_id}.mixins.json"
+    if (mixinsEnabled) {
+        manifest {
+            attributes['MixinConfigs'] = "${mod_id}.mixins.json"
+        }
     }
 }
 

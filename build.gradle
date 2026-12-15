@@ -72,6 +72,7 @@ subprojects {
     def modLibsDirectory = layout.buildDirectory.dir('libs').get().asFile
     def modId = project.property('mod_id').toString()
     def modulePath = project.path
+    def mixinsEnabled = project.property('mixin_variant') != 'none'
     def verifyModArtifacts = tasks.register('verifyModArtifacts') {
         group = 'verification'
         description = 'Checks built mod jars for expected classes and Mixin resources.'
@@ -93,22 +94,24 @@ subprojects {
                 def zip = new java.util.zip.ZipFile(archive)
                 try {
                     def entries = zip.entries().collect { it.name } as Set
-                    def expectedMixinClass = 'com/github/moeezah/mixin/IntegratedServerMixin.class'
-                    if (!entries.contains(expectedMixinClass)) {
-                        throw new GradleException("${archive} is missing ${expectedMixinClass}.")
-                    }
+                    if (mixinsEnabled) {
+                        def expectedMixinClass = 'com/github/moeezah/mixin/IntegratedServerMixin.class'
+                        if (!entries.contains(expectedMixinClass)) {
+                            throw new GradleException("${archive} is missing ${expectedMixinClass}.")
+                        }
 
-                    def mixinConfigPath = "${modId}.mixins.json"
-                    def mixinConfigEntry = zip.getEntry(mixinConfigPath)
-                    if (mixinConfigEntry == null) {
-                        throw new GradleException("${archive} is missing ${mixinConfigPath} at its root.")
-                    }
+                        def mixinConfigPath = "${modId}.mixins.json"
+                        def mixinConfigEntry = zip.getEntry(mixinConfigPath)
+                        if (mixinConfigEntry == null) {
+                            throw new GradleException("${archive} is missing ${mixinConfigPath} at its root.")
+                        }
 
-                    def mixinConfig = zip.getInputStream(mixinConfigEntry).withCloseable { input ->
-                        new groovy.json.JsonSlurper().parse(input)
-                    }
-                    if (mixinConfig.refmap && !entries.contains(mixinConfig.refmap.toString())) {
-                        throw new GradleException("${archive} is missing refmap ${mixinConfig.refmap}.")
+                        def mixinConfig = zip.getInputStream(mixinConfigEntry).withCloseable { input ->
+                            new groovy.json.JsonSlurper().parse(input)
+                        }
+                        if (mixinConfig.refmap && !entries.contains(mixinConfig.refmap.toString())) {
+                            throw new GradleException("${archive} is missing refmap ${mixinConfig.refmap}.")
+                        }
                     }
                     if (entries.any { it.startsWith('forge-legacy/') }) {
                         throw new GradleException("${archive} contains the unexpected forge-legacy/ directory.")

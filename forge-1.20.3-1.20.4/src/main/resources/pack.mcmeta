@@ -1,6 +1,6 @@
 {
   "pack": {
-    "pack_format": ${pack_format_number},
-    "description": "${mod_name}"
+    "description": "${mod_name} Resources",
+    "pack_format": 22
   }
 }

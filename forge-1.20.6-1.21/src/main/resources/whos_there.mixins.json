@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.mcreator.whosthere.mixin",
+  "compatibilityLevel": "JAVA_${mixin_java_version}",
+  "refmap": "whos_there-refmap.json",
+  "client": [
+    "GuiMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
