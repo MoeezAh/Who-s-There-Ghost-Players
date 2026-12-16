@@ -29,7 +29,7 @@ def forgeEntrySource = project.findProperty('forge_entry_source') ?: 'shared'
 if (forgeEntrySource == 'shared') {
     sourceSets.main.java.srcDir rootProject.file('shared/forge/java')
 } else if (forgeEntrySource == 'local') {
-    def localEntryPoint = project.file('src/main/java/com/github/moeezah/OfflineLanPlay.java')
+    def localEntryPoint = project.file('src/main/java/net/mcreator/whosthere/mixin/GuiMixin.java')
     if (!localEntryPoint.isFile()) {
         throw new GradleException("forge_entry_source=local requires ${localEntryPoint}")
     }

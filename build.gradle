@@ -95,7 +95,7 @@ subprojects {
                 try {
                     def entries = zip.entries().collect { it.name } as Set
                     if (mixinsEnabled) {
-                        def expectedMixinClass = 'com/github/moeezah/mixin/IntegratedServerMixin.class'
+                        def expectedMixinClass = 'net/mcreator/whosthere/mixin/GuiMixin.class'
                         if (!entries.contains(expectedMixinClass)) {
                             throw new GradleException("${archive} is missing ${expectedMixinClass}.")
                         }
