@@ -1,0 +1,30 @@
+plugins {
+    id 'java-library'
+    id 'net.minecraftforge.gradle'
+}
+
+apply from: rootProject.file('gradle/forge.gradle')
+
+dependencies {
+    // Keep your existing dependencies.
+
+    implementation('net.sf.jopt-simple:jopt-simple:5.0.4') {
+        version {
+            strictly '5.0.4'
+        }
+    }
+}
+
+def replaceProperties = [
+        mod_name: project.property('mod_name'),
+        pack_format_number: project.property('pack_format_number'),
+        resource_pack_format: project.property('resource_pack_format'),
+        data_pack_format: project.property('data_pack_format')
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties replaceProperties
+    filesMatching(["pack.mcmeta"]) {
+        expand replaceProperties
+    }
+}

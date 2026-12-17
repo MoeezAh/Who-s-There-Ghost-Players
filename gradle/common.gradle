@@ -11,9 +11,6 @@
 
 sourceSets.main {
     resources.srcDir rootProject.file('shared/resources')
-    if (project.property('mixin_variant') != 'none') {
-        java.srcDir rootProject.file("shared/mixin/${project.property('mixin_variant')}/java")
-    }
 }
 
 if (project.property('mixin_variant') != 'none') {
